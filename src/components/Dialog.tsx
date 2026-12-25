@@ -6,6 +6,24 @@ import { useReducedMotion } from './Tile';
 const OpenCtx = createContext<(id: string) => void>(() => {});
 export const useOpenDetail = () => useContext(OpenCtx);
 
+// Pictures a popup will show, so they can load before it opens (hover or focus on its tile).
+let picturesFor: (id: string) => string[] = () => [];
+export const setPicturesFor = (f: (id: string) => string[]) => (picturesFor = f);
+const warmed = new Map<string, HTMLImageElement[]>();
+export function warm(id: string) {
+  if (warmed.has(id)) return;
+  warmed.set(
+    id,
+    picturesFor(id).map((src) => Object.assign(new Image(), { src })),
+  );
+}
+// Waits briefly for the first pictures to be ready, so the popup opens complete instead of filling in.
+const ready = (id: string) =>
+  Promise.race([
+    Promise.all((warmed.get(id) ?? []).slice(0, 3).map((img) => img.decode().catch(() => {}))),
+    new Promise((r) => setTimeout(r, 160)),
+  ]);
+
 const tileFor = (id: string) => document.querySelector<HTMLElement>(`[data-detail="${CSS.escape(id)}"]`);
 
 export function DetailsProvider({ body, children }: { body: (id: string, close: () => void) => ReactNode; children: ReactNode }) {
@@ -26,8 +44,10 @@ export function DetailsProvider({ body, children }: { body: (id: string, close: 
     t.finished.finally(() => (tile.style.viewTransitionName = ''));
   };
 
-  const open = (next: string) => {
+  const open = async (next: string) => {
     opener.current = document.activeElement as HTMLElement | null;
+    warm(next);
+    await ready(next);
     morph(tileFor(next), () => flushSync(() => setId(next)), false);
   };
   const close = () => {
@@ -71,7 +91,15 @@ export function DetailsProvider({ body, children }: { body: (id: string, close: 
 export function OpenButton({ id, label, children, className = '' }: { id: string; label: string; children?: ReactNode; className?: string }) {
   const open = useOpenDetail();
   return (
-    <button type="button" aria-haspopup="dialog" aria-label={label} onClick={() => open(id)} className={`stretch text-left ${className}`}>
+    <button
+      type="button"
+      aria-haspopup="dialog"
+      aria-label={label}
+      onClick={() => open(id)}
+      onPointerEnter={() => warm(id)}
+      onFocus={() => warm(id)}
+      className={`stretch text-left ${className}`}
+    >
       {children}
     </button>
   );

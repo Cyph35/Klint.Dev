@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { content, statusLabel, type Details, type Project, type Status, type Theme } from '../content';
 import { StackList } from './Bits';
-import { CloseButton } from './Dialog';
+import { CloseButton, setPicturesFor } from './Dialog';
 import { CopyEmail } from './Intro';
 import { Wave } from './Tile';
+
+// Tells the popup system which pictures each project popup shows, so they can load early.
+setPicturesFor((id) => {
+  const p = content.projects.find((x) => x.id === id);
+  if (!p) return [];
+  return p.details?.gallery?.map((g) => g.src) ?? (p.media.kind === 'slides' ? p.media.srcs : []);
+});
 
 // What each popup shows. "id" is the tile's data-detail value.
 export function DetailBody({ id, close }: { id: string; close: () => void }) {

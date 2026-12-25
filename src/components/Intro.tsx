@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { content } from '../content';
-import { OpenButton, useOpenDetail } from './Dialog';
+import { OpenButton, useOpenDetail, warm } from './Dialog';
 import { Tile, useReducedMotion } from './Tile';
 
 export function CopyEmail({ className = '', label = 'Copy email' }: { className?: string; label?: string }) {
@@ -39,7 +39,7 @@ export function Intro({ i }: { i: number }) {
   return (
     <Tile i={i} detail="about" className="intro flex flex-col justify-between gap-6 p-6 sm:p-8 lg:pr-[196px]">
       <div className="flex items-center gap-3">
-        {photo && <img src={photo.src} alt="" width={48} height={48} className="wiggle size-12 rounded-full object-cover" />}
+        {photo && <img src={photo.src} alt="" width={48} height={48} fetchPriority="high" className="wiggle size-12 rounded-full object-cover" />}
         <p className="leading-5">
           <OpenButton id="about" label={`About ${name}: open details`} className="outline-none">
             <span className="block font-medium">{name}</span>
@@ -83,7 +83,15 @@ function Shelf() {
       <ul className="mt-3 flex gap-3 sm:gap-4 lg:gap-3">
         {content.projects.map((p) => (
           <li key={p.id} className="w-[52px] sm:w-14">
-            <button type="button" aria-haspopup="dialog" aria-label={`${p.name}: open details`} onClick={() => open(p.id)} className="shelf-app">
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`${p.name}: open details`}
+              onClick={() => open(p.id)}
+              onPointerEnter={() => warm(p.id)}
+              onFocus={() => warm(p.id)}
+              className="shelf-app"
+            >
               <span className="shelf-icon" style={{ background: p.theme?.bg ?? p.colors.bg, color: p.theme?.accent ?? p.colors.text }}>
                 {p.icon ? (
                   <img src={p.icon} alt="" width={56} height={56} className={`size-full ${p.id === 'jarvis' ? 'scale-[1.22]' : ''}`} />
@@ -177,6 +185,7 @@ function Susan() {
           type="button"
           tabIndex={-1}
           onClick={() => open(p.id)}
+          onPointerEnter={() => warm(p.id)}
           className="susan-icon"
           style={{ background: p.theme?.bg ?? p.colors.bg, color: p.theme?.accent ?? p.colors.text }}
         >

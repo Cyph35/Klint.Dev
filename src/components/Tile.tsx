@@ -104,18 +104,20 @@ export function AutoVideo({
 // Screenshots that cross-fade every few seconds.
 export function Slides({ srcs, alt, stopped }: { srcs: string[]; alt: string; stopped: boolean }) {
   const [n, setN] = useState(0);
+  const [reach, setReach] = useState(1); // only the showing screenshot and the next one load, not all at once
   useEffect(() => {
     if (stopped || srcs.length < 2) return;
     const id = setInterval(() => setN((x) => (x + 1) % srcs.length), 2600);
     return () => clearInterval(id);
   }, [stopped, srcs.length]);
+  useEffect(() => setReach((r) => Math.max(r, n + 1)), [n]);
 
   return (
     <div role="img" aria-label={alt} className="skeleton relative size-full">
       {srcs.map((src, k) => (
         <img
           key={src}
-          src={src}
+          src={k <= reach ? src : undefined}
           alt=""
           loading="lazy"
           className="absolute inset-0 size-full object-cover transition-opacity duration-500"

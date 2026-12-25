@@ -63,8 +63,9 @@
     overflow: hidden;
     border-radius: 28px;
     background: var(--color-tile);
-    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: calc(var(--i, 0) * 60ms);
+    /* Short, capped stagger: tiles late in the page order (achievements sits high on the grid) no longer wait. */
+    animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(min(var(--i, 0), 3) * 40ms);
   }
   /* Inverted tile: swaps ink and tile colours. */
   /* Accent tile: a light tint of the accent colour. */
@@ -371,6 +372,7 @@
     color: inherit;
   }
   .detail::backdrop { background: rgb(10 10 10 / 0.45); backdrop-filter: blur(6px); }
+  html { scrollbar-gutter: stable; } /* locking scroll for the popup does not shift the page */
   html:has(.detail[open]) { overflow: hidden; }
   /* Popup colours, fonts and corners come from --t-* (set per app in content.ts); these are the site defaults. */
   .detail-panel {
@@ -470,11 +472,20 @@
   .detail-panel[data-app="Weekly Stars"] .detail-title, .detail-panel[data-app="inkling"] .detail-title, .detail-panel[data-app="Study Planner"] .detail-title { font-weight: 400; letter-spacing: -0.01em; font-size: 46px; }
   .detail-panel[data-app="inkling"] .detail-title { font-weight: 600; color: #b43524; }
 
-  ::view-transition-group(detail) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
-  ::view-transition-old(detail), ::view-transition-new(detail) { height: 100%; width: 100%; object-fit: cover; object-position: top; }
-  ::view-transition-old(detail) { animation: vt-out 180ms ease-out both; }
+  /* Tile to popup: the box grows (clipped, rounded) while the old face fades out and the new one fades in.
+     Faces keep their natural size, so nothing stretches. */
+  ::view-transition-group(detail) {
+    overflow: clip;
+    border-radius: 28px;
+    animation-duration: 420ms;
+    animation-timing-function: cubic-bezier(0.2, 0.9, 0.1, 1);
+  }
+  ::view-transition-old(detail), ::view-transition-new(detail) { width: 100%; height: auto; object-fit: none; object-position: top left; }
+  ::view-transition-old(detail) { animation: vt-out 160ms ease-out both; }
+  ::view-transition-new(detail) { animation: vt-in 260ms 80ms ease-out both; }
   @keyframes vt-out { to { opacity: 0; } }
-  ::view-transition-group(root) { animation-duration: 300ms; }
+  @keyframes vt-in { from { opacity: 0; } }
+  ::view-transition-group(root) { animation-duration: 260ms; }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .tile:hover .plus { rotate: 90deg; opacity: 1; }
