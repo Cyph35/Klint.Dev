@@ -105,7 +105,7 @@
   .ts-flare { position: absolute; top: 46%; width: 22cqw; height: 26cqw; margin-top: -13cqw; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, #fff7e6, #ffb347 22%, #ff4f8b 45%, #8b7bff 70%, transparent); will-change: opacity; }
   .ts-flare-mac { left: -11cqw; animation-name: ts-flare-mac; }
   .ts-flare-phone { right: -11cqw; animation-name: ts-flare-phone; }
-  .ts-toast { position: absolute; left: 50%; translate: -50% 0; padding: 0.5cqw 1.4cqw; border-radius: 99px; background: #3a3a3c; font-size: 1.15cqw; font-weight: 600; white-space: nowrap; opacity: 0; }
+  .ts-toast { position: absolute; left: 50%; translate: -50% 0; padding: 0.5cqw 1.4cqw; border-radius: 99px; background: #3a3a3c; font-size: 1.15cqw; font-weight: 600; white-space: nowrap; visibility: hidden; }
   .ts-toast-mac { top: 2.4cqw; animation-name: ts-toast-mac; }
   .ts-toast-phone { top: 24%; font-size: 1.05cqw; animation-name: ts-toast-phone; }
   /* The iPhone, drawn to scale (1206 x 2622 screen), with a titanium band and side buttons. */
@@ -136,8 +136,9 @@
   @keyframes ts-flare-phone { 0%, 17% { opacity: 0; } 22% { opacity: 0.95; } 31%, 57% { opacity: 0; } 64% { opacity: 0.9; } 74%, 100% { opacity: 0; } }
   @keyframes ts-flare-mac { 0%, 21% { opacity: 0; } 27% { opacity: 0.95; } 38%, 53% { opacity: 0; } 59% { opacity: 0.9; } 67%, 100% { opacity: 0; } }
   @keyframes ts-drop { 0%, 24% { opacity: 1; } 30%, 58% { opacity: 0; } 66%, 100% { opacity: 1; } }
-  @keyframes ts-toast-mac { 0%, 34% { opacity: 0; transform: translateY(-0.6cqw); } 38%, 49% { opacity: 1; transform: none; } 52%, 100% { opacity: 0; } }
-  @keyframes ts-toast-phone { 0%, 70% { opacity: 0; transform: translateY(-0.6cqw); } 74%, 92% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
+  /* Toasts pop in and out (scale), never half-faded, so their text always has full contrast. */
+  @keyframes ts-toast-mac { 0%, 34% { visibility: hidden; transform: scale(0.6); } 34.1% { visibility: visible; transform: scale(0.6); } 37%, 49% { visibility: visible; transform: none; } 51.9% { visibility: visible; transform: scale(0.6); } 52%, 100% { visibility: hidden; } }
+  @keyframes ts-toast-phone { 0%, 70% { visibility: hidden; transform: scale(0.6); } 70.1% { visibility: visible; transform: scale(0.6); } 73%, 92% { visibility: visible; transform: none; } 95.9% { visibility: visible; transform: scale(0.6); } 96%, 100% { visibility: hidden; } }
   .work-thumb .phone, .work-preview .phone { position: relative; top: auto; left: auto; transform: none; }
   .work-thumb .browser, .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
   .work-thumb .phone { width: min(62%, 240px); }

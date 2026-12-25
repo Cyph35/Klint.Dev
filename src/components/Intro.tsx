@@ -39,7 +39,7 @@ export function Intro({ i }: { i: number }) {
   return (
     <Tile i={i} detail="about" className="intro flex flex-col justify-between gap-6 p-6 sm:p-8 lg:pr-[196px]">
       <div className="flex items-center gap-3">
-        {photo && <img src={photo.src} alt="" width={48} height={48} fetchPriority="high" className="wiggle size-12 rounded-full object-cover" />}
+        {photo && <img src={photo.src} alt="" width={48} height={48} fetchPriority="high" className="wiggle size-12 rounded-full bg-[rgb(128_128_128/0.18)] object-cover" />}
         <p className="leading-5">
           <OpenButton id="about" label={`About ${name}: open details`} className="outline-none">
             <span className="block font-medium">{name}</span>

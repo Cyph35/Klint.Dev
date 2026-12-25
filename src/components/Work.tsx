@@ -25,12 +25,16 @@ export function WorkIndex() {
         Work
       </h2>
       <ol className="work-list">
-        {projects.map((x, k) => (
+        {projects.map((x, k) => {
+          // First two parts only: the full stack is in the popup.
+          const meta = x.platform?.split(' · ').slice(0, 2).join(' · ');
+          return (
           <li key={x.id} data-detail={x.id} className={`work-row ${k === on ? 'on' : ''}`}>
             <button
               type="button"
               aria-haspopup="dialog"
-              aria-label={`${x.name}: ${x.blurb} Open details`}
+              // Name = the visible text (so voice control matches it); the blurb is read as its description.
+              aria-describedby={`work-about-${x.id}`}
               onClick={() => open(x.id)}
               onPointerEnter={() => point(k)}
               onFocus={() => point(k)}
@@ -40,15 +44,18 @@ export function WorkIndex() {
                 {String(k + 1).padStart(2, '0')}
               </span>
               <span className="work-name">{x.name}</span>
-              {/* First two parts only: the full stack is in the popup. */}
-              <span className="work-meta">{x.platform?.split(' · ').slice(0, 2).join(' · ')}</span>
+              <span className="work-meta">{meta}</span>
             </button>
+            <span id={`work-about-${x.id}`} className="sr-only">
+              {x.blurb} Opens details.
+            </span>
             {/* The picture opens the popup too; the button above is the keyboard and screen reader way in. */}
             <div aria-hidden="true" className="work-thumb" onClick={() => open(x.id)}>
               <Media p={x} stopped={play.stopped} />
             </div>
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       {/* Only the device, centred, with its name floating under it. Clicking it opens the popup
