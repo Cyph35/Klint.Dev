@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 // JARVIS's orb, ported from its own app (OpenJarvis frontend, workspace/JarvisOrb.tsx), idle state only:
-// a gimbal of tilted rings on a dark disc, so it reads on light and dark pages. Used by Work.tsx.
+// a gimbal of tilted rings on a see-through background. Light pages get darker ring tones. Used by Work.tsx.
 const RINGS = [
   { r: 0.3, rx: 0.2, ry: 1.25, rz: 0.4, wx: 0.1, wy: 0.45, wz: 0.1, width: 3.2, tone: 'pink', alpha: 1, style: 'solid' },
   { r: 0.34, rx: 0.3, ry: 1.18, rz: 0.55, wx: 0.15, wy: -0.4, wz: 0.12, width: 1.4, tone: 'pink', alpha: 0.75, style: 'solid' },
@@ -11,7 +11,9 @@ const RINGS = [
   { r: 0.98, rx: 0.1, ry: 1.12, rz: 0.5, wx: -0.04, wy: -0.15, wz: 0.03, width: 1.2, tone: 'white', alpha: 0.65, style: 'ticks' },
   { r: 0.72, rx: 1.35, ry: 0.15, rz: 0, wx: 0, wy: 0.05, wz: 0.35, width: 1, tone: 'cyan', alpha: 0.35, style: 'solid' },
 ] as const;
-const TONE = { pink: [255, 46, 126], white: [234, 246, 255], cyan: [111, 232, 255] } as const;
+const DARK = { pink: [255, 46, 126], white: [234, 246, 255], cyan: [111, 232, 255], mark: [255, 255, 255] };
+const LIGHT = { pink: [224, 24, 106], white: [40, 42, 54], cyan: [8, 128, 160], mark: [20, 20, 26] };
+type Tone = typeof DARK;
 const rgba = (c: readonly number[], a: number) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 const PARTICLES = Array.from({ length: 34 }, (_, i) => ({
   ring: i % RINGS.length,
@@ -33,17 +35,10 @@ function project(x: number, y: number, z: number, rx: number, ry: number, rz: nu
   return [x * f, y * f, z];
 }
 
-function draw(ctx: CanvasRenderingContext2D, size: number, t: number, now: number) {
+function draw(ctx: CanvasRenderingContext2D, size: number, t: number, now: number, TONE: Tone) {
   const cx = size / 2, cy = size / 2;
   const R = size * 0.36 * (1 + Math.sin(now / 1100) * 0.025);
   ctx.clearRect(0, 0, size, size);
-
-  // dark disc, fading out at its edge (the app's own background)
-  const disc = ctx.createRadialGradient(cx, cy, size * 0.46, cx, cy, size / 2);
-  disc.addColorStop(0, 'rgba(4,5,10,1)');
-  disc.addColorStop(1, 'rgba(4,5,10,0)');
-  ctx.fillStyle = disc;
-  ctx.fillRect(0, 0, size, size);
 
   const halo = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.15);
   halo.addColorStop(0, rgba(TONE.pink, 0.22 * GLOW));
@@ -52,7 +47,7 @@ function draw(ctx: CanvasRenderingContext2D, size: number, t: number, now: numbe
   ctx.fillStyle = halo;
   ctx.fillRect(0, 0, size, size);
   const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 0.2);
-  core.addColorStop(0, rgba([255, 255, 255], 0.9 * GLOW));
+  core.addColorStop(0, rgba(TONE === DARK ? [255, 255, 255] : TONE.pink, 0.9 * GLOW));
   core.addColorStop(0.25, rgba(TONE.pink, 0.8 * GLOW));
   core.addColorStop(1, rgba(TONE.pink, 0));
   ctx.fillStyle = core;
@@ -114,7 +109,7 @@ function draw(ctx: CanvasRenderingContext2D, size: number, t: number, now: numbe
   }
   ctx.globalAlpha = 1;
 
-  ctx.fillStyle = 'rgba(255,255,255,0.92)';
+  ctx.fillStyle = rgba(TONE.mark, 0.92);
   ctx.font = `700 ${Math.round(R * 0.15)}px "Geist Variable", system-ui, sans-serif`;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('J', cx, cy + 1);
@@ -130,18 +125,25 @@ export function Orb({ stopped }: { stopped: boolean }) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = cv.height = SIZE * dpr;
     ctx.scale(dpr, dpr);
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
     let t = 2, raf = 0, last = 0;
-    draw(ctx, SIZE, t, 0);
-    if (stopped) return;
+    const tone = () => (scheme.matches ? DARK : LIGHT);
+    draw(ctx, SIZE, t, 0, tone());
+    const redraw = () => draw(ctx, SIZE, t, performance.now(), tone());
+    scheme.addEventListener('change', redraw);
+    if (stopped) return () => scheme.removeEventListener('change', redraw);
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (now - last < 33) return; // idle breathing needs about 30 fps
       t += (Math.min(0.1, (now - last) / 1000) || 0.033) * SPEED;
       last = now;
-      if (!document.hidden) draw(ctx, SIZE, t, now);
+      if (!document.hidden) draw(ctx, SIZE, t, now, tone());
     };
     raf = requestAnimationFrame(frame);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      scheme.removeEventListener('change', redraw);
+    };
   }, [stopped]);
   return <canvas ref={canvas} className="orb" />;
 }

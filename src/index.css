@@ -80,7 +80,7 @@
   .work-thumb { display: flex; justify-content: center; margin-top: 20px; cursor: pointer; }
   .orb { display: block; aspect-ratio: 1; width: min(100%, 320px); }
   /* A recorded scene across devices (Tossi: iPhone to Mac). 1000 x 545 frames with a see-through background. */
-  .scene { display: block; width: 100%; aspect-ratio: 1000 / 545; filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.35)); }
+  .scene { display: block; width: 100%; aspect-ratio: 1000 / 545; }
   .work-thumb .phone, .work-preview .phone { position: relative; top: auto; left: auto; transform: none; }
   .work-thumb .browser, .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
   .work-thumb .phone { width: min(62%, 240px); }
