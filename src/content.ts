@@ -265,7 +265,7 @@ export const content = {
       blurb: 'Track spending and savings. Works offline.',
       platform: 'Team project · React · Capacitor · SQLite',
       status: 'in-progress',
-      device: 'Phone app',
+      device: 'iPhone and Android app',
       frame: 'phone',
       media: {
         kind: 'slides',
