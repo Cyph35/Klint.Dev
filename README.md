@@ -17,7 +17,7 @@ npm run build   # production files in dist/
 
 All the text and links on the page come from **`src/content.ts`**. You don't need to touch any other file to change the wording.
 
-The page is a grid of tiles: intro (with a row of app icons), one tile per project, contact. Clicking a tile opens a popup with everything about it; the popup text is each project's `details` (`about` paragraphs and a short `points` list), and the intro popup uses `about`.
+The page is: the intro tile (app icons and the turning lazy susan), the work list, then the contact tile. On wide screens the work list shows big project names with a preview on the right that follows the pointer; on phones each name has its picture under it. Clicking a name opens a popup with everything about it; the popup text is each project's `details` (`about` paragraphs and a short `points` list), and the intro popup uses `about`.
 
 **Add a project** (4 steps):
 

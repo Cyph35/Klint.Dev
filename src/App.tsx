@@ -4,13 +4,12 @@ import { ContactTile } from './components/Bits';
 import { DetailBody } from './components/Details';
 import { DetailsProvider } from './components/Dialog';
 import { Intro } from './components/Intro';
-import { ProjectTile } from './components/Work';
+import { WorkIndex } from './components/Work';
 
-// Tile order matters: on wide screens the grid packs tiles into the first gap that fits.
-// Order = importance (phones and screen readers follow it). Wide screens use the map in index.css (.bento).
-// Clicking a tile opens its popup (components/Details.tsx).
+// Page order: intro tile, the work list (components/Work.tsx), contact tile.
+// Project order comes from content.ts. Clicking a project opens its popup (components/Details.tsx).
 export default function App() {
-  const { projects, footer } = content;
+  const { footer } = content;
   const online = useOnline();
   let i = 0;
   return (
@@ -24,9 +23,7 @@ export default function App() {
       </a>
       <main id="main" tabIndex={-1} className="bento focus:outline-none">
         <Intro i={i++} />
-        {projects.map((p) => (
-          <ProjectTile key={p.id} p={p} i={i++} />
-        ))}
+        <WorkIndex />
         <ContactTile i={i++} />
       </main>
       <footer className="px-3 pt-6 pb-4 text-[13px] text-muted">{footer}</footer>

@@ -52,7 +52,7 @@ export function Intro({ i }: { i: number }) {
       <Susan />
 
       <div>
-        <h1 className="max-w-[16ch] text-[clamp(28px,8.6vw,34px)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-[44px] lg:text-[38px]">
+        <h1 className="max-w-[16ch] text-[clamp(28px,8.6vw,34px)] leading-[1.08] font-semibold tracking-[-0.035em] text-balance sm:text-[44px] lg:text-[56px]">
           {headline}
         </h1>
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">

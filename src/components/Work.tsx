@@ -1,132 +1,98 @@
-import type { CSSProperties } from 'react';
-import type { Project } from '../content';
-import { OpenButton, useOpenDetail } from './Dialog';
-import { AutoVideo, PauseButton, Prompts, Slides, Tile, usePlayback } from './Tile';
+import { useState, type CSSProperties } from 'react';
+import { content, type Project } from '../content';
+import { useOpenDetail, warm } from './Dialog';
+import { AutoVideo, PauseButton, Prompts, Slides, usePlayback } from './Tile';
 
-export function ProjectTile({ p, i }: { p: Project; i: number }) {
-  const dark = isDark(p.colors.bg);
+// The work list. Wide screens: names on the left, and a preview on the right that swaps
+// to whichever name you point at or tab to. Phones and tablets: each name has its picture under it.
+// Clicking a name opens its popup (components/Details.tsx).
+export function WorkIndex() {
+  const { projects } = content;
+  const [on, setOn] = useState(0);
   const play = usePlayback();
-  const m = p.media;
-  const media =
-    m.kind === 'slides' ? (
-      <Slides srcs={m.srcs} alt={m.alt} stopped={play.stopped} />
-    ) : m.kind === 'video' ? (
-      <AutoVideo src={m.src} poster={m.poster} alt={m.alt} className="size-full object-cover" stopped={play.stopped} />
-    ) : (
-      <Prompts items={m.items} stopped={play.stopped} top={p.stats && <Stats stats={p.stats} className="" />} />
-    );
-
-  return (
-    <Tile
-      i={i}
-      detail={p.id}
-      className={`project area-${p.id} ${p.wide ? 'project-feature sm:flex-row' : p.frame === 'phone' ? 'project-tall' : 'project-wide'} flex flex-col`}
-      style={{ background: p.colors.bg, color: p.colors.text, '--muted': p.colors.muted } as CSSProperties}
-    >
-      <div className="project-text">
-      <div className="flex items-center justify-between gap-3 px-6 pt-6">
-        <h2 className="text-[22px] leading-7 font-semibold tracking-[-0.02em] whitespace-nowrap">
-          <OpenButton id={p.id} label={`${p.name}: open details`} className="outline-none">
-            {p.name}
-            <PlusIcon />
-          </OpenButton>
-        </h2>
-      </div>
-
-      <div className="max-w-[52ch] px-6 pt-1 pb-5">
-        <p className="text-pretty">{p.blurb}</p>
-        {p.platform && <p className="mt-0.5 text-[13px] text-(--muted)">{p.platform}</p>}
-      </div>
-      {p.stats && p.frame !== 'voice' && <Stats stats={p.stats} />}
-      {p.wide && <TileList p={p} />}
-      {p.wide && (
-        // Wide tiles end with real buttons: open the popup, or visit the project.
-        <div className="feature-actions hidden gap-2 px-6 pb-6 sm:flex">
-          <OpenButtonPlain id={p.id} name={p.name} dark={dark} />
-          {p.url && (
-            <a href={p.url} target="_blank" rel="noopener noreferrer" className={`btn ${dark ? 'bg-white/12 text-white' : 'bg-black/8'}`}>
-              Visit site
-              <span aria-hidden="true" className="opacity-60">↗</span>
-            </a>
-          )}
-        </div>
-      )}
-      </div>
-
-      <div className="media relative min-h-0 flex-1">
-        {p.frame === 'browser' ? (
-          <div className="browser">
-            <div aria-hidden="true" className="browser-bar">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="browser-screen">{media}</div>
-          </div>
-        ) : p.frame === 'phone' ? (
-          <div className="phone">{media}</div>
-        ) : (
-          media
-        )}
-      </div>
-      {!play.reduce && <PauseButton name={p.name} paused={play.paused} onToggle={play.toggle} light={dark} />}
-    </Tile>
-  );
-}
-
-function OpenButtonPlain({ id, name, dark }: { id: string; name: string; dark: boolean }) {
   const open = useOpenDetail();
-  return (
-    <button type="button" aria-haspopup="dialog" aria-label={`How ${name} works`} onClick={() => open(id)} className={`btn ${dark ? 'bg-white text-black' : 'bg-black text-white'}`}>
-      How it works
-    </button>
-  );
-}
+  const p = projects[on];
+  const point = (k: number) => {
+    setOn(k);
+    warm(projects[k].id);
+  };
 
-// Short facts in a two-column grid.
-// The voice frame already has its own padding, so it passes className="".
-function Stats({ stats, className = 'px-6 pb-5' }: { stats: { label: string; value: string }[]; className?: string }) {
   return (
-    <dl className={`tile-stats hidden sm:grid ${className}`}>
-      {stats.map((x) => (
-        <div key={x.label}>
-          <dt className="text-[12px] text-(--muted)">{x.label}</dt>
-          <dd className="text-[14px] leading-5 text-pretty">{x.value}</dd>
+    <section aria-labelledby="work-title" className="work">
+      <h2 id="work-title" className="sr-only">
+        Work
+      </h2>
+      <ol className="work-list">
+        {projects.map((x, k) => (
+          <li key={x.id} data-detail={x.id} className={`work-row ${k === on ? 'on' : ''}`}>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`${x.name}: ${x.blurb} Open details`}
+              onClick={() => open(x.id)}
+              onPointerEnter={() => point(k)}
+              onFocus={() => point(k)}
+              className="work-btn"
+            >
+              <span aria-hidden="true" className="work-num">
+                {String(k + 1).padStart(2, '0')}
+              </span>
+              <span className="work-name">{x.name}</span>
+              {/* First three parts only: the full stack is in the popup. */}
+              <span className="work-meta">{x.platform?.split(' · ').slice(0, 3).join(' · ')}</span>
+            </button>
+            <div aria-hidden="true" className="work-thumb" style={colors(x)}>
+              <Media p={x} stopped={play.stopped} />
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div className="work-preview" style={colors(p)}>
+        <div aria-hidden="true">
+          {projects.map((x, k) => (
+            <div key={x.id} className={`work-shot ${k === on ? 'on' : ''}`}>
+              {/* Hidden ones stay still, so only the showing project moves. */}
+              <Media p={x} stopped={play.stopped || k !== on} />
+            </div>
+          ))}
+          <p className="work-cap">{p.blurb}</p>
         </div>
-      ))}
-    </dl>
+        {!play.reduce && <PauseButton name={p.name} paused={play.paused} onToggle={play.toggle} light={isDark(p.colors.bg)} />}
+      </div>
+    </section>
   );
 }
 
-// Wide tiles fill the space under the text: the popup's first three captions as numbered steps,
-// or else its first three points.
-function TileList({ p }: { p: Project }) {
-  // Only numbered steps from the gallery; other details stay in the popup.
-  const steps = p.details?.gallery?.slice(0, 3).map((g) => g.caption);
-  if (!steps) return null;
-  return (
-    <ol className="feature-steps hidden px-6 pb-6 sm:grid">
-      {steps.map((t, k) => (
-        <li key={t} className="flex gap-3">
-          <span className="feature-num">{k + 1}</span>
-          <span className="text-pretty">{t}</span>
-        </li>
-      ))}
-    </ol>
-  );
+const colors = (p: Project) => ({ background: p.colors.bg, color: p.colors.text, '--muted': p.colors.muted }) as CSSProperties;
+
+// A project's moving picture in its frame: phone, browser window, or the voice waveform.
+function Media({ p, stopped }: { p: Project; stopped: boolean }) {
+  const m = p.media;
+  const inner =
+    m.kind === 'slides' ? (
+      <Slides srcs={m.srcs} alt={m.alt} stopped={stopped} />
+    ) : m.kind === 'video' ? (
+      <AutoVideo src={m.src} poster={m.poster} alt={m.alt} className="size-full object-cover" stopped={stopped} />
+    ) : (
+      <Prompts items={m.items} stopped={stopped} />
+    );
+  if (p.frame === 'browser')
+    return (
+      <div className="browser">
+        <div aria-hidden="true" className="browser-bar">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="browser-screen">{inner}</div>
+      </div>
+    );
+  return p.frame === 'phone' ? <div className="phone">{inner}</div> : inner;
 }
 
-// Small "+" after a tile's name: says the tile opens. Turns on hover.
-export function PlusIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 12 12" className="plus ml-2 inline-block size-3 stroke-current opacity-60" strokeWidth="1.6" strokeLinecap="round">
-      <path d="M6 1.5v9M1.5 6h9" />
-    </svg>
-  );
-}
-
-// Light or dark tile background, so the label and buttons pick readable colours.
-export function isDark(hex: string) {
+// Light or dark background, so the pause button picks a readable colour.
+function isDark(hex: string) {
   const n = parseInt(hex.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
   const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   return 0.299 * r + 0.587 * g + 0.114 * b < 140;
