@@ -79,10 +79,8 @@
   /* Pictures are the device alone (phone or window): no card around them, nothing cut off. */
   .work-thumb { display: flex; justify-content: center; margin-top: 20px; cursor: pointer; }
   .orb { display: block; aspect-ratio: 1; width: min(100%, 320px); }
-  /* Phone in front of its Mac app (Tossi). The phone's width comes from the box height (1206 x 2622 screens). */
-  .duo { position: relative; width: 100%; aspect-ratio: 10 / 7; container-type: size; }
-  .duo-mac { position: absolute; right: 0; bottom: 0; width: 76%; filter: drop-shadow(0 0 1px color-mix(in srgb, var(--color-ink) 45%, transparent)) drop-shadow(0 30px 40px rgb(0 0 0 / 0.5)); }
-  .work .duo .phone { position: absolute; left: 0; bottom: 0; top: auto; transform: none; width: calc(100cqh * 0.46); }
+  /* A recorded scene across devices (Tossi: iPhone to Mac). 1000 x 545 frames with a see-through background. */
+  .scene { display: block; width: 100%; aspect-ratio: 1000 / 545; filter: drop-shadow(0 24px 30px rgb(0 0 0 / 0.35)); }
   .work-thumb .phone, .work-preview .phone { position: relative; top: auto; left: auto; transform: none; }
   .work-thumb .browser, .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
   .work-thumb .phone { width: min(62%, 240px); }
@@ -136,13 +134,17 @@
     .work-preview .phone { flex: none; width: min(100cqw, (100cqh - 64px) * 0.46); }
     .work-preview .browser { flex: none; width: min(100cqw, (100cqh - 92px) * 1.6); }
     .work-preview .orb { width: min(100cqw, 100cqh - 64px); }
-    .work-preview .duo { flex: none; width: min(100cqw, (100cqh - 64px) * 10 / 7); }
+    .work-preview .scene { flex: none; width: min(100cqw, (100cqh - 64px) * 1000 / 545); }
     .work-stage:hover .phone, .work-stage:hover .browser { translate: 0 -6px; }
     .work-cap { display: flex; gap: 10px; align-items: baseline; font-size: 15px; white-space: nowrap; }
     .work-cap b { font-weight: 600; }
     .work-cap span { color: var(--color-muted); }
     /* No card behind it, so the pause button takes the page's colours (beats its utility classes). */
     .work-preview .pause { right: 0 !important; bottom: 0 !important; background: color-mix(in srgb, var(--color-ink) 10%, transparent) !important; color: var(--color-ink) !important; }
+  }
+  /* Wide screens: more room for the preview, so the Tossi scene (two devices side by side) is not tiny. */
+  @media (min-width: 1280px) {
+    .work { grid-template-columns: 1fr 46%; }
   }
   @media (prefers-reduced-motion: reduce) {
     .work, .work-name, .work-shot, .work-preview, .work-preview .phone, .work-preview .browser { animation: none; transition: none; }
@@ -151,27 +153,34 @@
   /* One rule for every screen: it rises from the bottom edge of its tile, inset evenly left and right,
      and only the bottom runs off the tile. Phones are sized so they always reach past the bottom. */
   /* A phone drawn around a screenshot or video. */
+  /* An iPhone, drawn like the one on Tossi's site: a titanium band, a glass edge, side buttons and the Dynamic Island. */
   .phone {
     position: absolute;
     top: 0;
     left: 50%;
     width: min(80%, 240px);
     aspect-ratio: 1206 / 2622;
-    padding: 6px;
-    border-radius: 44px;
-    background: #0d0d0d;
-    /* A metal edge (page-ink outline plus a lighter inner rim) so it stands out on dark and light pages. */
+    padding: 7px;
+    border-radius: 46px;
+    background: linear-gradient(150deg, #8a8a90, #2a2a2e 28%, #3a3a3f 62%, #9a9aa0);
     box-shadow:
-      0 0 0 1.5px color-mix(in srgb, var(--color-ink) 28%, transparent),
-      inset 0 0 0 1.5px rgb(255 255 255 / 0.16),
-      0 30px 70px -20px rgb(0 0 0 / 0.7);
+      inset 0 0 0 1px rgb(255 255 255 / 0.32),
+      inset 0 0 0 3px #0a0a0b,
+      0 0 0 1px color-mix(in srgb, var(--color-ink) 22%, transparent),
+      0 30px 60px -24px rgb(0 0 0 / 0.65);
     transform: translateX(-50%);
     transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    container-type: inline-size;
   }
   .phone > :not(button) {
     overflow: hidden;
-    border-radius: 38px;
+    border-radius: 39px;
   }
+  /* Side buttons: action and volume on the left, power on the right (offsets scale with the phone's width). */
+  .phone::before, .phone::after { content: ""; position: absolute; width: 3px; border-radius: 2px; background: linear-gradient(90deg, #8a8a90, #3a3a3f); }
+  .phone::before { left: -3px; top: 18%; height: 7%; box-shadow: 0 34cqw 0 0 #55555a, 0 58cqw 0 0 #55555a; }
+  .phone::after { right: -3px; top: 27%; height: 11%; }
+  .phone > .island { position: absolute; z-index: 2; top: 2.6%; left: 50%; translate: -50% 0; width: 31%; height: 3.4%; border-radius: 99px; background: #000; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06); }
 
   /* A browser window around a desktop screenshot. */
   .browser {

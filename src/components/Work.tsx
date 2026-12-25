@@ -74,6 +74,8 @@ export function WorkIndex() {
 // A project's moving picture in its frame: phone, browser window, or JARVIS's orb.
 function Media({ p, stopped }: { p: Project; stopped: boolean }) {
   if (p.frame === 'voice') return <Orb stopped={stopped} />;
+  // Recorded from the app's own site (an animated WebP with a see-through background); a still frame when stopped.
+  if (p.scene) return <img src={stopped ? p.scene.still : p.scene.src} alt="" className="scene" />;
   const m = p.media;
   const inner =
     m.kind === 'slides' ? (
@@ -94,15 +96,13 @@ function Media({ p, stopped }: { p: Project; stopped: boolean }) {
         <div className="browser-screen">{inner}</div>
       </div>
     );
-  if (p.frame !== 'phone') return inner;
-  // Apps that also run on a Mac: the Mac sits behind the phone, so it is clear what it is for.
-  return p.mac ? (
-    <div className="duo">
-      <img src={p.mac} alt="" className="duo-mac" />
-      <div className="phone">{inner}</div>
+  return p.frame === 'phone' ? (
+    <div className="phone">
+      <span aria-hidden="true" className="island" />
+      {inner}
     </div>
   ) : (
-    <div className="phone">{inner}</div>
+    inner
   );
 }
 
