@@ -24,8 +24,8 @@ The page is: the intro tile (app icons and the turning lazy susan), the work lis
 1. In `projects`, copy an existing `{ ... }` object and paste it below.
 2. Change `id` (short, lowercase, no spaces, unique), `name`, `blurb`, `platform` and `status`. Add a `url` if the project has a link.
 3. Put its screenshots or a short screen recording in `public/work/`, then set `media`:
-   - screenshots: `{ kind: 'slides', srcs: ['/work/a.jpg', '/work/b.jpg'], alt: 'what they show' }`
-   - video: `{ kind: 'video', src: '/work/app.mp4', poster: '/work/app.jpg', alt: 'what it shows' }`
+   - screenshots: `{ kind: 'slides', srcs: ['work/a.jpg', 'work/b.jpg'], alt: 'what they show' }`
+   - video: `{ kind: 'video', src: 'work/app.mp4', poster: 'work/app.jpg', alt: 'what it shows' }`
    - no pictures (voice apps): `frame: 'voice'` with `{ kind: 'prompts', items: [{ say: 'Brief me', does: 'what happens' }] }`
    Phone-shaped images work best (about 9:19.5). Keep videos short, muted and small (under 1 MB).
 4. Pick `colors` from the app itself, add `details` for its popup, then run `npm test`.
@@ -34,11 +34,9 @@ The page is: the intro tile (app icons and the turning lazy susan), the work lis
 
 **Change a status:** set `status` to `'in-progress'`, `'live'` or `'paused'`, for example `'in-progress'` → `'live'` once it ships.
 
-**Swap the photo:** put the new file in `public/img/` and change `photo.src` (e.g. `'/img/me.jpg'`). To hide the photo, delete the `photo` line.
+**Swap the photo:** put the new file in `public/img/` and change `photo.src` (e.g. `'img/me.jpg'`, no leading `/`). To hide the photo, delete the `photo` line.
 
 **Update the resume:** edit `resume/resume.html`, then run `node resume/build.mjs` (uses Google Chrome) to rewrite `public/resume.pdf`.
-**Update the CV:** replace `public/cv.pdf` with the new file, keeping the same name.
-Note: the current `cv.pdf` includes a phone number, so anyone who downloads it can see that number.
 
 ## Also update `index.html`
 

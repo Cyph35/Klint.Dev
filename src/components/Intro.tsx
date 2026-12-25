@@ -35,7 +35,7 @@ export function CopyEmail({ className = '', label = 'Copy email' }: { className?
 
 export function Intro({ i }: { i: number }) {
   const { name, role, headline, status, photo, links } = content;
-  const docs = links.filter((l) => l.label === 'Resume' || l.label === 'CV');
+  const docs = links.filter((l) => l.label === 'Resume');
   return (
     <Tile i={i} detail="about" className="intro flex flex-col justify-between gap-6 p-6 sm:p-8 lg:pr-[196px]">
       <div className="flex items-center gap-3">

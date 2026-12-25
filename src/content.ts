@@ -355,7 +355,6 @@ export const content = {
     { label: 'GitHub', href: 'https://github.com/cyph35' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/klint-vincent-lloren-developergenji' },
     { label: 'Resume', href: 'resume.pdf' },
-    { label: 'CV', href: 'cv.pdf' },
   ] as Link[],
 
   footer: '© 2026 Klint Vincent Lloren',
