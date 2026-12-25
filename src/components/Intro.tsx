@@ -118,6 +118,7 @@ function Susan() {
   const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
   const icons = useRef<(HTMLButtonElement | null)[]>([]);
+  const plate = useRef<HTMLSpanElement>(null);
   const apps = content.projects;
   const step = 180 / apps.length; // icons spread evenly over the visible half circle
 
@@ -133,15 +134,17 @@ function Susan() {
     const place = () => {
       const w = el.clientWidth;
       const h = el.clientHeight;
-      const r = Math.min(150, h / 2 - 44);
+      const r = Math.min(300, h / 2 + 40); // wider than the tile is tall; icons fade out before the top and bottom edges
+      plate.current?.style.setProperty('--r', `${r}px`);
       icons.current.forEach((b, k) => {
         if (!b) return;
         const deg = ((k * step + off) % 180) + 90; // 90 = top, 180 = facing you, 270 = bottom
         const a = (deg * Math.PI) / 180;
         const near = Math.abs(Math.cos(a)); // 1 when facing you
-        b.style.translate = `${w + r * Math.cos(a) - 32}px ${h / 2 - r * Math.sin(a) - 32}px`;
+        b.style.translate = `${w + r * Math.cos(a) - 44}px ${h / 2 - r * Math.sin(a) - 44}px`;
         b.style.scale = String(0.55 + 0.5 * near);
-        b.style.opacity = String(Math.min(1, near * 1.6));
+        const room = h / 2 - Math.abs(r * Math.sin(a)) - 44; // space left before the icon hits the top or bottom edge
+        b.style.opacity = String(Math.max(0, Math.min(1, near * 1.6, room / 60)));
         b.style.zIndex = String(Math.round(near * 10));
       });
     };
@@ -175,7 +178,7 @@ function Susan() {
 
   return (
     <div ref={box} aria-hidden="true" className="susan">
-      <span className="susan-plate" />
+      <span ref={plate} className="susan-plate" />
       {apps.map((p, k) => (
         <button
           key={p.id}
