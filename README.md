@@ -52,6 +52,10 @@ Note: the current `cv.pdf` includes a phone number, so anyone who downloads it c
 
 The preview image is `public/og.jpg` (1200×630). If the headline changes, update the image too.
 
+## Deploying
+
+Pushing to `main` deploys to Netlify by itself (site `klint-dev`, https://klint-dev.netlify.app). Don't also run `netlify deploy`: each deploy uses credits from the free plan, which all your Netlify sites share. Group changes into fewer pushes.
+
 ## Before you deploy
 
 The site URL is a placeholder, `https://cyph35.github.io/`. Replace it with the real address in:
