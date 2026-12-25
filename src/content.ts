@@ -80,8 +80,8 @@ export const content = {
 
   // Shown when someone opens the first tile.
   about: [
-    'IT student at Mindanao State University – General Santos. I build apps for iPhone, Android, Mac and the web, from database to screen.',
-    'I also compete in CTF security contests and help run the Junior IT Society.',
+    'I build apps for iPhone, Android, Mac and the web, from the database to the screen.',
+    'Open to freelance work and internships.',
   ],
 
   // Main projects, in the order they appear.
