@@ -149,7 +149,6 @@ export const content = {
       blurb: 'Finds reef-eating starfish in video and maps where they are.',
       platform: 'Capstone · with DENR XII · Python · YOLO · React',
       status: 'in-progress',
-      url: 'https://cyph35.github.io/COTS-WEBSITE/',
       device: 'Web app',
       frame: 'browser',
       media: {
@@ -186,6 +185,7 @@ export const content = {
       blurb: 'A fatigue check senior high students take after exams.',
       platform: 'Built for a STEM research study · React · Express · Supabase',
       status: 'paused',
+      url: 'https://focus-two-sigma.vercel.app/',
       device: 'Web app',
       frame: 'browser',
       media: {
@@ -313,6 +313,7 @@ export const content = {
         { label: 'Saves from', value: 'YouTube, Instagram, X and more' },
         { label: 'Mascot', value: 'Mr. Ink, ~530 costumes' },
       ],
+      url: 'https://mr-ink-chi.vercel.app/',
       device: 'iPhone app',
       frame: 'phone',
       wide: true,
