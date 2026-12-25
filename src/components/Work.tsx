@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
 import type { Project, SideProject } from '../content';
 import { OpenButton, useOpenDetail } from './Dialog';
-import { AutoVideo, PauseButton, Pill, Prompts, Slides, Tile, usePlayback } from './Tile';
+import { AutoVideo, PauseButton, Prompts, Slides, Tile, usePlayback } from './Tile';
 
 export function ProjectTile({ p, i }: { p: Project; i: number }) {
   const dark = isDark(p.colors.bg);
@@ -31,7 +31,6 @@ export function ProjectTile({ p, i }: { p: Project; i: number }) {
             <PlusIcon />
           </OpenButton>
         </h2>
-        <Pill status={p.status} className={dark ? 'pill-dark' : 'pill-light'} />
       </div>
 
       <div className="max-w-[52ch] px-6 pt-1 pb-5">
@@ -101,14 +100,14 @@ function Stats({ stats }: { stats: { label: string; value: string }[] }) {
 // Wide tiles fill the space under the text: the popup's first three captions as numbered steps,
 // or else its first three points.
 function TileList({ p }: { p: Project }) {
+  // Only numbered steps from the gallery; other details stay in the popup.
   const steps = p.details?.gallery?.slice(0, 3).map((g) => g.caption);
-  const items = steps ?? p.details?.points?.slice(0, 3);
-  if (!items) return null;
+  if (!steps) return null;
   return (
     <ol className="feature-steps hidden px-6 pb-6 sm:grid">
-      {items.map((t, k) => (
+      {steps.map((t, k) => (
         <li key={t} className="flex gap-3">
-          {steps ? <span className="feature-num">{k + 1}</span> : <span aria-hidden="true" className="feature-dot" />}
+          <span className="feature-num">{k + 1}</span>
           <span className="text-pretty">{t}</span>
         </li>
       ))}
@@ -129,7 +128,6 @@ export function SideProjectsTile({ list, i }: { list: SideProject[]; i: number }
                 {p.name}
                 <PlusIcon />
               </OpenButton>
-              <Pill status={p.status} className="pill-light" />
             </p>
             <p className="text-[14px] leading-5 text-muted text-pretty">{p.blurb}</p>
           </li>

@@ -97,8 +97,8 @@ export const content = {
 
   // Shown when someone opens the first tile.
   about: [
-    "I'm an IT student at Mindanao State University – General Santos. I build apps for iPhone, Android, Mac and the web, from the database to the screen.",
-    'Outside class I play capture-the-flag security competitions with my team, and I help run the Junior IT Society.',
+    'IT student at Mindanao State University – General Santos. I build apps for iPhone, Android, Mac and the web, from database to screen.',
+    'I also compete in CTF security contests and help run the Junior IT Society.',
   ],
 
   // Main projects, in the order they appear.
@@ -107,15 +107,9 @@ export const content = {
       id: 'tossi',
       icon: '/icons/tossi.png',
       name: 'Tossi',
-      blurb: 'Flick photos and files to nearby devices. No account, no server.',
+      blurb: 'Flick photos to nearby devices. No account needed.',
       platform: 'iPhone · Mac · Android',
       status: 'in-progress',
-      stats: [
-        { label: 'Pairing', value: 'QR code, then a six-digit match' },
-        { label: 'Transfer', value: 'Device to device, encrypted' },
-        { label: 'At once', value: 'Up to four throws' },
-        { label: 'Needs', value: 'No account, no server' },
-      ],
       url: 'https://cyph35.github.io/tossi-site/',
       frame: 'phone',
       wide: true,
@@ -128,21 +122,20 @@ export const content = {
       colors: { bg: '#000000', text: '#f5f5f4', muted: '#a3a3a0' },
       details: {
         about: [
-          'Pick a photo, flick it off the edge of the screen, and it flies in on the other device. Files go straight from one device to the other, encrypted. There is no account and no server.',
+          'Flick a photo off the screen and it lands on the other device. Encrypted, device to device. No account, no server.',
         ],
         points: [
-          'Pair once: one device shows a QR code, the other scans it, and both confirm a six-digit code.',
-          'iPhone (iOS 17 or newer) and Mac (macOS 14 or newer) work.',
-          'Android is built and tested in emulators. Next: a real phone.',
+          'Pair once with a QR code and a six-digit match.',
+          'Works on iPhone and Mac. Android runs in emulators so far.',
           'Not in an app store yet.',
         ],
         gallery: [
-          { src: '/work/tossi-step-pick.jpg', caption: 'Pick a photo or a whole set' },
-          { src: '/work/tossi-step-hold.jpg', caption: 'Hold toward the other device; light gathers at that edge' },
-          { src: '/work/tossi-step-flick.jpg', caption: 'Flick, and it leaves into the light' },
-          { src: '/work/tossi-step-sending.jpg', caption: 'Sending straight to the MacBook' },
-          { src: '/work/tossi-step-groups.jpg', caption: 'Send to a group, like Family or Work' },
-          { src: '/work/tossi-step-pair.jpg', caption: 'Pair once by matching a six-digit code' },
+          { src: '/work/tossi-step-pick.jpg', caption: 'Pick photos' },
+          { src: '/work/tossi-step-hold.jpg', caption: 'Hold toward the other device' },
+          { src: '/work/tossi-step-flick.jpg', caption: 'Flick to send' },
+          { src: '/work/tossi-step-sending.jpg', caption: 'Sending to the MacBook' },
+          { src: '/work/tossi-step-groups.jpg', caption: 'Send to a group' },
+          { src: '/work/tossi-step-pair.jpg', caption: 'Pair with a six-digit code' },
         ],
       },
       theme: {
@@ -159,8 +152,8 @@ export const content = {
     {
       id: 'cots',
       name: 'COTS Watch',
-      blurb: 'Counts crown-of-thorns starfish in reef video and shows which sites need attention.',
-      platform: 'Capstone team project · with SBPS-PAMO, DENR XII · Python · YOLO · React',
+      blurb: 'Finds reef-eating starfish in video and maps where they are.',
+      platform: 'Capstone · with DENR XII · Python · YOLO · React',
       status: 'in-progress',
       url: 'https://cyph35.github.io/COTS-WEBSITE/',
       frame: 'browser',
@@ -172,14 +165,12 @@ export const content = {
       colors: { bg: '#0f3b38', text: '#eef6f4', muted: '#9fc6bf' },
       details: {
         about: [
-          'My capstone, with the Sarangani Bay Protected Seascape office (PAMO, DENR XII). Crown-of-thorns starfish eat coral. A boat tows a camera over the reef; COTS Watch finds each starfish in the video and counts it once.',
+          'My capstone with the Sarangani Bay Protected Seascape office (DENR XII). It finds coral-eating crown-of-thorns starfish in reef video and counts each one once.',
         ],
         points: [
-          'A YOLO26 detector finds the starfish; tracking follows the reef as it moves, so no starfish is counted twice.',
-          'Things stuck on the camera port are ignored.',
-          "Each count is placed into a 100 m² section using the boat's GPS, and each site gets an infestation level.",
-          'The web prototype shown here uses demo data.',
-          'Capstone team project.',
+          'YOLO26 detection with tracking, so nothing is counted twice.',
+          'Maps each count to a 100 m² section by GPS and rates each site.',
+          'Team project. The prototype shown uses demo data.',
         ],
       },
       theme: {
@@ -197,36 +188,32 @@ export const content = {
       id: 'jarvis',
       icon: '/icons/jarvis.png',
       name: 'JARVIS',
-      blurb: 'A voice assistant that runs entirely on my Mac. No cloud model, no paid API.',
+      blurb: 'A voice assistant that runs fully on a Mac. No cloud.',
       platform: 'macOS · React · Tauri · Python · MLX',
       status: 'in-progress',
       stats: [
-        { label: 'Thinks with', value: 'Qwen3.5 4B on Apple MLX' },
-        { label: 'Listens with', value: 'Whisper small' },
-        { label: 'Speaks with', value: 'Qwen3-TTS' },
+        { label: 'Model', value: 'Qwen3.5 4B' },
         { label: 'Tests', value: '306 passing' },
       ],
       frame: 'voice',
       media: {
         kind: 'prompts',
         items: [
-          { say: 'Brief me', does: 'Time, weather, Calendar, Reminders and unfinished items' },
-          { say: 'Remind me to call mom tomorrow at 5 PM', does: 'Reads it back, and saves only after you say yes' },
-          { say: 'Check my email', does: 'Read-only. It never sends, replies or deletes' },
-          { say: 'Pause the music', does: 'Done on the Mac, reported as macOS answered' },
+          { say: 'Brief me', does: 'Time, weather, calendar and to-dos' },
+          { say: 'Remind me to call mom tomorrow at 5 PM', does: 'Saves only after you say yes' },
+          { say: 'Check my email', does: 'Read-only. Never sends or deletes' },
+          { say: 'Pause the music', does: 'Done on the Mac' },
         ],
       },
       colors: { bg: '#0c1424', text: '#e6edf7', muted: '#93a4bf' },
       details: {
         about: [
-          'My own assistant, built on the open-source OpenJarvis framework. You talk or type; it answers out loud. The model, speech recognition, voice and memory all run on the Mac.',
+          'My assistant, built on the open-source OpenJarvis framework. Talk or type; it answers out loud. Everything runs on the Mac.',
         ],
         points: [
-          'Qwen3.5 4B through Apple MLX, Whisper for listening, Qwen3-TTS for its voice.',
-          'Greetings answer in 0.03 s; speech starts after the first sentence.',
-          'Asks before it saves a reminder or calendar event. Mail is read-only.',
-          'Audio stays in memory and is never saved.',
-          '306 frontend tests and 14 of 14 live checks passing (November 2026).',
+          'Qwen3.5 4B on Apple MLX, Whisper to listen, Qwen3-TTS to speak.',
+          'Asks before saving reminders or events. Mail is read-only.',
+          'Audio is never saved.',
         ],
         greeting: { src: '/work/jarvis-greet.m4a', text: "Hello. I'm JARVIS, your personal assistant." },
       },
@@ -245,7 +232,7 @@ export const content = {
       id: 'mora',
       icon: '/icons/mora.png',
       name: 'Mora',
-      blurb: 'Track spending, cards and savings goals. Works offline.',
+      blurb: 'Track spending and savings. Works offline.',
       platform: 'Team project · React · Capacitor · SQLite',
       status: 'in-progress',
       frame: 'phone',
@@ -256,17 +243,16 @@ export const content = {
       },
       colors: { bg: '#fbeed7', text: '#603d31', muted: '#7a5447' },
       details: {
-        about: ['A finance tracker for spending, cards and savings goals. Data lives on the phone first, so it works with no connection.'],
+        about: ['A finance tracker for spending, cards and savings goals. Works with no connection.'],
         points: [
-          'Screens for Home, Cards, Chat and History.',
-          'Log spending by chatting. A rules engine on the phone reads it; no cloud model.',
-          'React, Capacitor and SQLite, with PowerSync for sync.',
+          'Log spending by chatting. No cloud model.',
+          'React, Capacitor and SQLite.',
           'Built with a team of four.',
         ],
         gallery: [
-          { src: '/work/mora-home.jpg', caption: 'Home: total balance and recurring payments' },
-          { src: '/work/mora-cards.jpg', caption: 'Cards and savings goals' },
-          { src: '/work/mora-chat.jpg', caption: 'Chat: ask about your spending' },
+          { src: '/work/mora-home.jpg', caption: 'Balance and recurring payments' },
+          { src: '/work/mora-cards.jpg', caption: 'Cards and goals' },
+          { src: '/work/mora-chat.jpg', caption: 'Ask about your spending' },
           { src: '/work/mora-history.jpg', caption: 'History by day' },
         ],
       },
@@ -285,12 +271,12 @@ export const content = {
       id: 'inkling',
       icon: '/icons/inkling.png',
       name: 'Inkling',
-      blurb: 'Save links from YouTube, Instagram and X. It tags them for you.',
+      blurb: 'Save links from any app. It tags them for you.',
       platform: 'iPhone · React · Capacitor',
       status: 'in-progress',
       stats: [
-        { label: 'Saves from', value: 'YouTube, Instagram, X, TikTok, Reddit, GitHub' },
-        { label: 'Mascot', value: 'Mr. Ink, about 530 costumes' },
+        { label: 'Saves from', value: 'YouTube, Instagram, X and more' },
+        { label: 'Mascot', value: 'Mr. Ink, ~530 costumes' },
       ],
       frame: 'phone',
       wide: true,
@@ -302,13 +288,11 @@ export const content = {
       colors: { bg: '#fbd9cd', text: '#23242a', muted: '#5d5b5c' },
       details: {
         about: [
-          'Copy a link from YouTube, Instagram, X, TikTok, Reddit or GitHub. Inkling detects the platform, pulls the thumbnail and suggests tags.',
+          'Copy a link from YouTube, Instagram, X, TikTok, Reddit or GitHub. Inkling pulls the thumbnail and suggests tags.',
         ],
         points: [
-          'Tag or move many links at once.',
-          'Deleting goes to the Trash first, with undo.',
-          'Syncs between your devices with a vault code, no account. Works offline.',
-          'Mr. Ink, the mascot, earns about 530 costumes as you save links.',
+          'Syncs across devices with a vault code. Works offline.',
+          'Deleted links go to a Trash with undo.',
           'Not on the App Store yet.',
         ],
       },
@@ -328,10 +312,10 @@ export const content = {
 
   // Cycles one at a time on its tile.
   achievements: [
-    { big: '1st', title: 'Runner-Up · HackForGov 5 CTF', detail: 'Team neopwngenius, 12 teams · DICT XII', year: '2026' },
-    { big: '2nd', title: 'Runner-Up · Hack for Gov CTF', detail: 'DICT Region XII', year: '2025' },
+    { big: '1st', title: 'Runner-Up · HackForGov 5 CTF', detail: '12 teams · DICT XII', year: '2026' },
+    { big: '2nd', title: 'Runner-Up · Hack for Gov CTF', detail: 'DICT XII', year: '2025' },
     { big: 'Map', title: 'Community Mapping System', detail: 'Fatima, Uhaw, General Santos City' },
-    { big: 'JITS', title: 'Finance & Transportation Officer', detail: 'Junior IT Society, MSU General Santos' },
+    { big: 'JITS', title: 'Finance & Transportation Officer', detail: 'Junior IT Society, MSU-GSC' },
   ] as Achievement[],
 
   education: {
@@ -354,12 +338,12 @@ export const content = {
   sideProjects: [
     {
       name: 'Weekly Stars',
-      blurb: "Each day's word becomes a star; each week, a constellation.",
+      blurb: 'A daily word becomes a weekly constellation.',
       platform: 'iPhone · Android',
       status: 'in-progress',
       details: {
         about: ["Each day's word becomes a star. On day 7 the week's stars join into a constellation, with a quote and a letter."],
-        points: ['Works offline. Data stays on the phone.', 'Swift and Kotlin share the same core logic and tests.', 'Home-screen widgets for iPhone and Android.', 'Not on a real phone yet.'],
+        points: ['Works offline. Data stays on the phone.', 'Home-screen widgets.', 'Not on a real phone yet.'],
       },
       theme: {
         bg: '#000000',
@@ -375,10 +359,10 @@ export const content = {
     },
     {
       name: 'Study Planner',
-      blurb: 'A calm, ADHD-friendly study tracker.',
+      blurb: 'A calm study tracker.',
       platform: 'Web',
       status: 'in-progress',
-      details: { about: ['A calm, ADHD-friendly study tracker.'], points: ['React, Vite, Tailwind and Zustand.', 'Web first.'] },
+      details: { about: ['A calm, ADHD-friendly study tracker.'], points: ['React, Vite and Tailwind.'] },
       theme: {
         bg: '#f7eee1',
         surface: '#fdf8f1',

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { statusLabel, type Status } from '../content';
 
 const reduceQuery = '(prefers-reduced-motion: reduce)';
 
@@ -32,15 +31,6 @@ export function Tile({
     <section data-detail={detail} className={`tile ${className}`} style={{ ...style, '--i': i } as CSSProperties}>
       {children}
     </section>
-  );
-}
-
-export function Pill({ status, className = '' }: { status: Status; className?: string }) {
-  return (
-    <span className={`pill ${className}`}>
-      <span aria-hidden="true" className={`size-1.5 rounded-full ${status === 'live' ? 'bg-live' : 'bg-amber'}`} />
-      {statusLabel[status]}
-    </span>
   );
 }
 
