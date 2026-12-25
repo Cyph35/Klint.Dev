@@ -106,8 +106,8 @@ export const content = {
       device: 'iPhone, Mac and Android app',
       frame: 'phone',
       scene: {
-        src: 'work/tossi-duo.webp',
-        still: 'work/tossi-duo-still.webp',
+        src: 'work/tossi-scene.webp',
+        still: 'work/tossi-scene-still.webp',
         alt: 'Tossi: a photo is flicked from an iPhone, lands on a MacBook, then is dragged back to the iPhone',
       },
       wide: true,
