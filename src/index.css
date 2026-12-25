@@ -88,6 +88,9 @@
     .project-feature { min-height: 480px; }
     .project-feature .project-text { display: flex; flex-direction: column; width: 52%; }
     .project-feature .feature-steps { margin-top: auto; }
+    /* Tall Tossi tile: steps grow and sit centred between stats and buttons, so no empty band. */
+    .area-tossi .feature-steps { margin-block: auto; gap: 16px; font-size: 16px; line-height: 22px; }
+    .area-tossi .feature-num { width: 26px; height: 26px; font-size: 13px; }
     .project-feature .phone { top: 28px; width: min(86%, 236px); }
     .area-tossi .phone { width: min(94%, 340px); }
   }

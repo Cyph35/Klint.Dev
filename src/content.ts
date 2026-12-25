@@ -110,6 +110,10 @@ export const content = {
       blurb: 'Flick photos to nearby devices. No account needed.',
       platform: 'iPhone · Mac · Android',
       status: 'in-progress',
+      stats: [
+        { label: 'Pairing', value: 'QR code and a six-digit match' },
+        { label: 'Transfer', value: 'Device to device, encrypted' },
+      ],
       url: 'https://cyph35.github.io/tossi-site/',
       frame: 'phone',
       wide: true,
