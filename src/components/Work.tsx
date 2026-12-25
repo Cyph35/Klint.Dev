@@ -25,7 +25,7 @@ export function ProjectTile({ p, i }: { p: Project; i: number }) {
     >
       <div className="project-text">
       <div className="flex items-center justify-between gap-3 px-6 pt-6">
-        <h2 className="text-[22px] leading-7 font-semibold tracking-[-0.02em]">
+        <h2 className="text-[22px] leading-7 font-semibold tracking-[-0.02em] whitespace-nowrap">
           <OpenButton id={p.id} label={`${p.name}: open details`} className="outline-none">
             {p.name}
             <PlusIcon />

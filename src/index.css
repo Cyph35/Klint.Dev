@@ -79,6 +79,11 @@
   @media (min-width: 640px) {
     .bento { grid-template-columns: repeat(2, 1fr); }
     .intro, .contact, .project-wide, .stack, .project-feature { grid-column: span 2; }
+    /* Pairs so two columns leave no holes: JARVIS beside Mora, achievements beside education
+       (dense lets education move up next to it), side projects full width. */
+    .bento { grid-auto-flow: dense; }
+    .area-jarvis { grid-column: span 1; }
+    .side { grid-column: span 2; }
     /* Featured project: text on the left, phone on the right. */
     .project-feature { min-height: 480px; }
     .project-feature .project-text { display: flex; flex-direction: column; width: 52%; }
@@ -186,6 +191,11 @@
   @keyframes fill { to { background-size: 100% 100%, auto; } }
   .voice-top { margin-bottom: auto; }
   .voice-top .tile-stats { padding: 0; }
+  /* Small laptops: the JARVIS column is narrow, so its stats stack, label beside value. */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .area-jarvis .tile-stats { grid-template-columns: 1fr; gap: 6px; }
+    .area-jarvis .tile-stats > div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
+  }
   @media (max-width: 1023px) { .ach-list { display: none; } }
   .stack-list { display: grid; align-content: start; }
   .stack-row {
@@ -259,6 +269,7 @@
   .pill-light { background: rgb(0 0 0 / 0.07); }
 
   .btn {
+    white-space: nowrap;
     position: relative;
     z-index: 2;
     display: inline-flex;

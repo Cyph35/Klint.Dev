@@ -18,7 +18,7 @@ export function AchievementsTile({ i }: { i: number }) {
   return (
     <Tile i={i} detail="achievements" className="small achievements tile-accent relative p-6">
       <h2 className="sr-only">Achievements</h2>
-      <OpenButton id="achievements" label="Achievements: open the full list" />
+      <OpenButton id="achievements" label="Achievements: open the full list" className="absolute inset-0" />
       <ul className="sr-only">
         {list.map((a) => (
           <li key={a.title}>
@@ -27,7 +27,8 @@ export function AchievementsTile({ i }: { i: number }) {
           </li>
         ))}
       </ul>
-      <div aria-hidden="true" className="relative h-full w-full pt-5 lg:w-[48%] lg:shrink-0">
+      {/* Slides share one grid cell, so the tile grows to fit the longest one. */}
+      <div aria-hidden="true" className="relative grid h-full w-full pt-5 lg:w-[48%] lg:shrink-0">
         <div className="ach-bar" style={{ '--n': list.length } as CSSProperties}>
           {list.map((x, j) => (
             <span key={j === n ? `run-${n}` : x.title} className={j < n ? 'done' : j === n ? (play.stopped ? 'done' : 'run') : ''} />
@@ -36,7 +37,7 @@ export function AchievementsTile({ i }: { i: number }) {
         {list.map((a, k) => (
           <div
             key={a.title}
-            className="absolute inset-x-0 top-5 bottom-0 flex flex-col justify-between transition-[opacity,translate] duration-500"
+            className="col-start-1 row-start-1 flex flex-col justify-between gap-6 transition-[opacity,translate] duration-500"
             style={{ opacity: k === n ? 1 : 0, translate: k === n ? '0 0' : '0 8px' }}
           >
             <div className="flex items-start justify-between gap-3">
@@ -69,7 +70,7 @@ export function EducationTile({ i }: { i: number }) {
   const { short, degree, school, years } = content.education;
   return (
     <Tile i={i} detail="education" className="small education flex flex-col justify-between p-6">
-      <div className="flex items-start justify-between">
+      <div className="flex items-start flex-wrap justify-between gap-x-3">
         <p className="shift text-[64px] leading-[0.9] font-semibold tracking-[-0.05em]">{short}</p>
         <p className="text-muted tabular-nums">{years}</p>
       </div>
