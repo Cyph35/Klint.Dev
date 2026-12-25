@@ -38,8 +38,8 @@ export function WorkIndex() {
                 {String(k + 1).padStart(2, '0')}
               </span>
               <span className="work-name">{x.name}</span>
-              {/* First three parts only: the full stack is in the popup. */}
-              <span className="work-meta">{x.platform?.split(' · ').slice(0, 3).join(' · ')}</span>
+              {/* First two parts only: the full stack is in the popup. */}
+              <span className="work-meta">{x.platform?.split(' · ').slice(0, 2).join(' · ')}</span>
             </button>
             <div aria-hidden="true" className="work-thumb" style={colors(x)}>
               <Media p={x} stopped={play.stopped} />
@@ -48,7 +48,7 @@ export function WorkIndex() {
         ))}
       </ol>
 
-      <div className="work-preview" style={colors(p)}>
+      <div className={`work-preview frame-${p.frame}`} style={colors(p)}>
         <div aria-hidden="true">
           {projects.map((x, k) => (
             <div key={x.id} className={`work-shot ${k === on ? 'on' : ''}`}>

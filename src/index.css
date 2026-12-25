@@ -81,12 +81,15 @@
   .work-thumb .phone { top: 28px; width: min(58%, 230px); }
   .work-thumb .browser { top: 28px; left: 20px; width: 150%; }
   .work-preview { display: none; }
+  /* Waveform bars share the width, so it never runs past the edge. */
+  .work .voice .wave { gap: 3px; }
+  .work .voice .wave span { flex: 1; width: auto; max-width: 7px; }
   @media (min-width: 640px) {
     .work-thumb { height: 440px; }
     .work-thumb .browser { top: 36px; left: 36px; width: calc(100% - 72px); }
   }
   @media (min-width: 1024px) {
-    .work { display: grid; grid-template-columns: 1fr minmax(360px, 40%); gap: 40px; align-items: start; padding: 32px 12px 56px; }
+    .work { container-type: inline-size; display: grid; grid-template-columns: 1fr minmax(360px, 40%); gap: 40px; align-items: start; padding: 32px 12px 56px; }
     .work-row { padding: 0; }
     .work-btn { grid-template-columns: 36px 1fr auto; align-items: baseline; gap: 16px; padding: 22px 0; }
     .work-num { display: block; font-size: 13px; color: var(--color-muted); }
@@ -99,21 +102,28 @@
       transition: color 250ms ease-out, translate 450ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .work-row.on .work-name { color: var(--color-ink); translate: 10px 0; }
-    .work-meta { max-width: 30ch; text-align: right; }
+    .work-meta { white-space: nowrap; text-align: right; }
     .work-thumb { display: none; }
     .work-preview {
       display: block;
       position: sticky;
       top: 20px;
-      height: min(620px, calc(100vh - 40px));
+      height: min(580px, calc(100vh - 40px));
       overflow: hidden;
       border-radius: 28px;
-      transition: background-color 400ms ease-out, color 400ms ease-out;
+      transition: background-color 400ms ease-out, color 400ms ease-out, height 450ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .work-shot { position: absolute; inset: 0; opacity: 0; translate: 0 24px; transition: opacity 300ms ease-out, translate 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+    /* Height follows the picture, so a browser or the waveform leaves no empty band.
+       Panel width is max(360px, 40cqw) (the grid column); a browser is that minus 64px wide, 16:10 plus its 28px bar. */
+    .work-preview.frame-browser { height: calc(max(360px, 40cqw) * 0.625 + 168px); }
+    .work-preview.frame-voice { height: 420px; }
+    /* The picture sits whole in the space under the caption: nothing is cut off. */
+    .work-shot { position: absolute; inset: 108px 32px 32px; display: grid; place-items: center; opacity: 0; translate: 0 24px; transition: opacity 300ms ease-out, translate 450ms cubic-bezier(0.16, 1, 0.3, 1); }
     .work-shot.on { opacity: 1; translate: 0 0; }
-    .work-preview .phone { top: 104px; width: 270px; }
-    .work-preview .browser { top: 120px; left: 32px; width: 560px; }
+    /* Width from the space's height (phone screens are 1206 x 2622), so a video inside cannot stretch it. */
+    .work-preview .phone { position: relative; top: auto; left: auto; width: calc((min(580px, 100vh - 40px) - 140px) * 0.46); transform: none; }
+    .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
+    .work-preview .voice { width: 100%; padding: 0; justify-content: center; }
     .work-cap { position: absolute; inset: 28px 28px auto; max-width: 34ch; font-size: 17px; line-height: 24px; }
   }
   @media (prefers-reduced-motion: reduce) {
