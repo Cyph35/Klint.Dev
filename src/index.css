@@ -323,7 +323,9 @@
 
   .pulse { animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: 0.35; } }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  /* Starts at 0.01, not 0: Chrome does not count fully see-through text as painted, so a 0 start hides the
+     real first paint from speed reports (LCP). 0.01 looks the same. */
+  @keyframes rise { from { opacity: 0.01; transform: translateY(14px); } }
 
   /* Hover: only with a mouse and when motion is fine. "translate" is used, not "transform",
      because the entrance animation owns "transform". */
