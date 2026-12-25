@@ -79,6 +79,10 @@
   /* Pictures are the device alone (phone or window): no card around them, nothing cut off. */
   .work-thumb { display: flex; justify-content: center; margin-top: 20px; cursor: pointer; }
   .orb { display: block; aspect-ratio: 1; width: min(100%, 320px); }
+  /* Phone in front of its Mac app (Tossi). The phone's width comes from the box height (1206 x 2622 screens). */
+  .duo { position: relative; width: 100%; aspect-ratio: 10 / 7; container-type: size; }
+  .duo-mac { position: absolute; right: 0; bottom: 0; width: 76%; filter: drop-shadow(0 0 1px color-mix(in srgb, var(--color-ink) 45%, transparent)) drop-shadow(0 30px 40px rgb(0 0 0 / 0.5)); }
+  .work .duo .phone { position: absolute; left: 0; bottom: 0; top: auto; transform: none; width: calc(100cqh * 0.46); }
   .work-thumb .phone, .work-preview .phone { position: relative; top: auto; left: auto; transform: none; }
   .work-thumb .browser, .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
   .work-thumb .phone { width: min(62%, 240px); }
@@ -132,6 +136,7 @@
     .work-preview .phone { flex: none; width: min(100cqw, (100cqh - 64px) * 0.46); }
     .work-preview .browser { flex: none; width: min(100cqw, (100cqh - 92px) * 1.6); }
     .work-preview .orb { width: min(100cqw, 100cqh - 64px); }
+    .work-preview .duo { flex: none; width: min(100cqw, (100cqh - 64px) * 10 / 7); }
     .work-stage:hover .phone, .work-stage:hover .browser { translate: 0 -6px; }
     .work-cap { display: flex; gap: 10px; align-items: baseline; font-size: 15px; white-space: nowrap; }
     .work-cap b { font-weight: 600; }

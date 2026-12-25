@@ -94,6 +94,15 @@ function Media({ p, stopped }: { p: Project; stopped: boolean }) {
         <div className="browser-screen">{inner}</div>
       </div>
     );
-  return p.frame === 'phone' ? <div className="phone">{inner}</div> : inner;
+  if (p.frame !== 'phone') return inner;
+  // Apps that also run on a Mac: the Mac sits behind the phone, so it is clear what it is for.
+  return p.mac ? (
+    <div className="duo">
+      <img src={p.mac} alt="" className="duo-mac" />
+      <div className="phone">{inner}</div>
+    </div>
+  ) : (
+    <div className="phone">{inner}</div>
+  );
 }
 

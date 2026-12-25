@@ -44,6 +44,7 @@ test('every picture and video file exists in public/', () => {
     ...(p.details?.gallery ?? []).map((g) => g.src),
     ...(p.details?.greeting ? [p.details.greeting.src] : []),
     ...(p.icon ? [p.icon] : []),
+    ...(p.mac ? [p.mac] : []),
   ]);
   for (const f of files) {
     assert.ok(!f.startsWith('/'), `${f}: no leading "/"`);
