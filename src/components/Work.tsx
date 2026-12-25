@@ -13,7 +13,7 @@ export function ProjectTile({ p, i }: { p: Project; i: number }) {
     ) : m.kind === 'video' ? (
       <AutoVideo src={m.src} poster={m.poster} alt={m.alt} className="size-full object-cover" stopped={play.stopped} />
     ) : (
-      <Prompts items={m.items} stopped={play.stopped} top={p.stats && <Stats stats={p.stats} />} />
+      <Prompts items={m.items} stopped={play.stopped} top={p.stats && <Stats stats={p.stats} className="" />} />
     );
 
   return (
@@ -53,7 +53,7 @@ export function ProjectTile({ p, i }: { p: Project; i: number }) {
       )}
       </div>
 
-      <div className="relative min-h-0 flex-1">
+      <div className="media relative min-h-0 flex-1">
         {p.frame === 'browser' ? (
           <div className="browser">
             <div aria-hidden="true" className="browser-bar">
@@ -84,9 +84,10 @@ function OpenButtonPlain({ id, name, dark }: { id: string; name: string; dark: b
 }
 
 // Short facts in a two-column grid.
-function Stats({ stats }: { stats: { label: string; value: string }[] }) {
+// The voice frame already has its own padding, so it passes className="".
+function Stats({ stats, className = 'px-6 pb-5' }: { stats: { label: string; value: string }[]; className?: string }) {
   return (
-    <dl className="tile-stats hidden px-6 pb-5 sm:grid">
+    <dl className={`tile-stats hidden sm:grid ${className}`}>
       {stats.map((x) => (
         <div key={x.label}>
           <dt className="text-[12px] text-(--muted)">{x.label}</dt>

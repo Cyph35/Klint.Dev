@@ -36,7 +36,8 @@ The page is a grid of tiles: intro (with a row of app icons), one tile per proje
 
 **Swap the photo:** put the new file in `public/img/` and change `photo.src` (e.g. `'/img/me.jpg'`). To hide the photo, delete the `photo` line.
 
-**Update the resume or CV:** replace `public/resume.pdf` or `public/cv.pdf` with the new file, keeping the same name.
+**Update the resume:** edit `resume/resume.html`, then run `node resume/build.mjs` (uses Google Chrome) to rewrite `public/resume.pdf`.
+**Update the CV:** replace `public/cv.pdf` with the new file, keeping the same name.
 Note: the current `cv.pdf` includes a phone number, so anyone who downloads it can see that number.
 
 ## Also update `index.html`

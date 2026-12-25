@@ -172,6 +172,47 @@ export const content = {
       },
     },
     {
+      id: 'focus',
+      icon: '/icons/focus.png',
+      name: 'FOCUS',
+      blurb: 'A fatigue check senior high students take after exams.',
+      platform: 'Built for a STEM research study · React · Express · Supabase',
+      status: 'paused',
+      frame: 'browser',
+      media: {
+        kind: 'slides',
+        srcs: ['/work/focus-1.jpg', '/work/focus-2.jpg', '/work/focus-3.jpg'],
+        alt: 'FOCUS screens: the start page, how it works, and the consent form',
+      },
+      colors: { bg: '#f5efe0', text: '#4f3f37', muted: '#6e5d54' },
+      details: {
+        about: [
+          'A short questionnaire students answer after exams. It scores physical and mental fatigue and gives simple recovery tips.',
+        ],
+        points: [
+          'Questions adapted from published fatigue scales.',
+          'Each adviser signs in and sees only their own strand.',
+          'React, Express and Supabase (PostgreSQL).',
+        ],
+        gallery: [
+          { src: '/work/focus-1.jpg', caption: 'Start page' },
+          { src: '/work/focus-2.jpg', caption: 'How it works' },
+          { src: '/work/focus-3.jpg', caption: 'Consent before the questions' },
+        ],
+      },
+      theme: {
+        bg: '#f5efe0',
+        surface: '#fbf7ee',
+        text: '#4f3f37',
+        muted: '#6e5d54',
+        accent: '#5c4b42',
+        onAccent: '#f5efe0',
+        font: "Montserrat, 'Geist Variable', sans-serif",
+        display: "'Cormorant Garamond', Georgia, serif",
+        radius: 16,
+      },
+    },
+    {
       id: 'jarvis',
       icon: '/icons/jarvis.png',
       name: 'JARVIS',
@@ -186,7 +227,7 @@ export const content = {
       media: {
         kind: 'prompts',
         items: [
-          { say: 'Brief me', does: 'Time, weather, calendar and to-dos' },
+          { say: 'Brief me', does: 'Time, weather, calendar and tasks' },
           { say: 'Remind me to call mom tomorrow at 5 PM', does: 'Saves only after you say yes' },
           { say: 'Check my email', does: 'Read-only. Never sends or deletes' },
           { say: 'Pause the music', does: 'Done on the Mac' },

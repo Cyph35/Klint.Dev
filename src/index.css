@@ -70,6 +70,12 @@
   .intro { min-height: 440px; }
   .project-tall, .project-feature { min-height: 600px; }
   .project-wide { min-height: 480px; }
+  /* Phones: a browser screenshot is short, so the tile is sized to it and the frame still runs off
+     the bottom by about its title bar (screen width x 10/16, minus page and frame insets). */
+  @media (max-width: 639px) {
+    .project-wide:has(.browser) { min-height: 0; }
+    .project-wide:has(.browser) .media { flex: none !important; height: calc((100vw - 72px) * 0.625); } /* beats the flex-1 utility */
+  }
   .small { min-height: 184px; }
 
   @media (min-width: 640px) {
@@ -82,6 +88,8 @@
     .project-feature { min-height: 480px; }
     .project-feature .project-text { display: flex; flex-direction: column; width: 52%; }
     .project-feature .feature-steps { margin-top: auto; }
+    /* A feature tile without steps (Inkling): stats and button sit together at the bottom. */
+    .project-feature .tile-stats:has(+ .feature-actions) { margin-top: auto; }
     /* Tall Tossi tile: steps grow and sit centred between stats and buttons, so no empty band. */
     .area-tossi .feature-steps { margin-block: auto; gap: 16px; font-size: 16px; line-height: 22px; }
     .area-tossi .feature-num { width: 26px; height: 26px; font-size: 13px; }
@@ -97,16 +105,17 @@
       grid-template-areas:
         "intro   intro   tossi   tossi"
         "intro   intro   tossi   tossi"
-        "cots    cots    cots    mora"
-        "cots    cots    cots    mora"
-        "jarvis  jarvis  inkling inkling"
-        "jarvis  jarvis  inkling inkling"
+        "cots    cots    focus   focus"
+        "cots    cots    focus   focus"
+        "jarvis  mora    inkling inkling"
+        "jarvis  mora    inkling inkling"
         "contact contact contact contact";
     }
     .tile { min-height: 0; }
     .intro { grid-area: intro; }
     .area-tossi { grid-area: tossi; }
     .area-cots { grid-area: cots; }
+    .area-focus { grid-area: focus; }
     .area-jarvis { grid-area: jarvis; }
     .area-mora { grid-area: mora; }
     .area-inkling { grid-area: inkling; }
@@ -167,7 +176,6 @@
   .tile-stats { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
   .feature-actions { padding-top: 20px; }
   .voice-top { margin-bottom: auto; }
-  .voice-top .tile-stats { padding: 0; }
   .feature-steps { gap: 10px; font-size: 14px; line-height: 20px; }
   .feature-num {
     display: grid;
