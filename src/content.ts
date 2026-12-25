@@ -341,7 +341,13 @@ export const content = {
 
   contactHeading: 'Have a project or an internship?',
   // What people can hire you for, shown beside the contact details.
-  services: ['Websites and web apps', 'iPhone and Android apps', 'Backends, APIs and databases'],
+  services: [
+    'Websites and web apps',
+    'Apps for iPhone, Android, Mac and Windows',
+    'Dashboards and admin tools',
+    'AI features: vision, voice and chat',
+    'Backends, APIs and databases',
+  ],
   email: 'llorenklintvincent@gmail.com',
   languages: 'English · Tagalog · Cebuano',
   links: [
