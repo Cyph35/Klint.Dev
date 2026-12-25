@@ -80,7 +80,7 @@ export const content = {
 
   // Shown when someone opens the first tile.
   about: [
-    "Bring me a problem and I'll build the software for it, from the database to the screen.",
+    'I take ideas from first sketch to a working app people can use.',
     'Open to freelance work and internships.',
   ],
 
