@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { content, type Project } from '../content';
 import { useOpenDetail, warm } from './Dialog';
 import { AutoVideo, PauseButton, Prompts, Slides, usePlayback } from './Tile';
@@ -41,14 +41,15 @@ export function WorkIndex() {
               {/* First two parts only: the full stack is in the popup. */}
               <span className="work-meta">{x.platform?.split(' · ').slice(0, 2).join(' · ')}</span>
             </button>
-            <div aria-hidden="true" className="work-thumb" style={colors(x)}>
+            <div aria-hidden="true" className="work-thumb">
               <Media p={x} stopped={play.stopped} />
             </div>
           </li>
         ))}
       </ol>
 
-      <div className={`work-preview frame-${p.frame}`} style={colors(p)}>
+      {/* Only the device: no card around it, no caption (the name is in the list, the rest in the popup). */}
+      <div className={`work-preview frame-${p.frame}`}>
         <div aria-hidden="true">
           {projects.map((x, k) => (
             <div key={x.id} className={`work-shot ${k === on ? 'on' : ''}`}>
@@ -56,15 +57,12 @@ export function WorkIndex() {
               <Media p={x} stopped={play.stopped || k !== on} />
             </div>
           ))}
-          <p className="work-cap">{p.blurb}</p>
         </div>
-        {!play.reduce && <PauseButton name={p.name} paused={play.paused} onToggle={play.toggle} light={isDark(p.colors.bg)} />}
+        {!play.reduce && <PauseButton name={p.name} paused={play.paused} onToggle={play.toggle} />}
       </div>
     </section>
   );
 }
-
-const colors = (p: Project) => ({ background: p.colors.bg, color: p.colors.text, '--muted': p.colors.muted }) as CSSProperties;
 
 // A project's moving picture in its frame: phone, browser window, or the voice waveform.
 function Media({ p, stopped }: { p: Project; stopped: boolean }) {
@@ -91,9 +89,3 @@ function Media({ p, stopped }: { p: Project; stopped: boolean }) {
   return p.frame === 'phone' ? <div className="phone">{inner}</div> : inner;
 }
 
-// Light or dark background, so the pause button picks a readable colour.
-function isDark(hex: string) {
-  const n = parseInt(hex.replace('#', '').padEnd(6, '0').slice(0, 6), 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.299 * r + 0.587 * g + 0.114 * b < 140;
-}

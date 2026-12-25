@@ -224,15 +224,11 @@ export const content = {
         { label: 'Model', value: 'Qwen3.5 4B' },
         { label: 'Tests', value: '306 passing' },
       ],
-      frame: 'voice',
+      frame: 'browser',
       media: {
-        kind: 'prompts',
-        items: [
-          { say: 'Brief me', does: 'Time, weather, calendar and tasks' },
-          { say: 'Remind me to call mom tomorrow at 5 PM', does: 'Saves only after you say yes' },
-          { say: 'Check my email', does: 'Read-only. Never sends or deletes' },
-          { say: 'Pause the music', does: 'Done on the Mac' },
-        ],
+        kind: 'slides',
+        srcs: ['work/jarvis-ui.jpg'],
+        alt: 'JARVIS on the Mac: a glowing orb marked READY, voice and mic buttons, and a bar to type a request',
       },
       colors: { bg: '#0c1424', text: '#e6edf7', muted: '#93a4bf' },
       details: {
