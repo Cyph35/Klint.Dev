@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { content, type Project } from '../content';
 import { useOpenDetail, warm } from './Dialog';
 import { Orb } from './Orb';
+import { TossiScene } from './TossiScene';
 import { AutoVideo, PauseButton, Prompts, Slides, usePlayback } from './Tile';
 
 // The work list. Wide screens: names on the left, and a preview on the right that swaps
@@ -74,8 +75,7 @@ export function WorkIndex() {
 // A project's moving picture in its frame: phone, browser window, or JARVIS's orb.
 function Media({ p, stopped }: { p: Project; stopped: boolean }) {
   if (p.frame === 'voice') return <Orb stopped={stopped} />;
-  // Recorded from the app's own site (an animated WebP with a see-through background); a still frame when stopped.
-  if (p.scene) return <img src={stopped ? p.scene.still : p.scene.src} alt="" className="scene" />;
+  if (p.scene === 'tossi') return <TossiScene stopped={stopped} />;
   const m = p.media;
   const inner =
     m.kind === 'slides' ? (

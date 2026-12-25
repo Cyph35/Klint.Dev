@@ -79,8 +79,65 @@
   /* Pictures are the device alone (phone or window): no card around them, nothing cut off. */
   .work-thumb { display: flex; justify-content: center; margin-top: 20px; cursor: pointer; }
   .orb { display: block; aspect-ratio: 1; width: min(100%, 320px); }
-  /* A recorded scene across devices (Tossi: iPhone to Mac). 1000 x 545 frames with a see-through background. */
-  .scene { display: block; width: 100%; aspect-ratio: 1000 / 545; }
+  /* Tossi's live scene (components/TossiScene.tsx): an iPhone in front of a MacBook, sized in cqw so it scales
+     as one picture. One 7.2 s loop: flick to the Mac (14-34%), toast, drag back (50-70%), toast. Transforms and
+     opacity only, so it stays smooth. */
+  .ts { position: relative; width: 100%; aspect-ratio: 100 / 51; container-type: inline-size; color: #f5f5f7; line-height: 1.3; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Geist Variable', system-ui, sans-serif; --ts: 7.2s; }
+  .ts * { animation-duration: var(--ts); animation-iteration-count: infinite; animation-timing-function: linear; }
+  .ts-stopped * { animation-play-state: paused; }
+  .ts p { margin: 0; }
+  .ts em { font-style: normal; }
+  .ts-mac { position: absolute; left: 20cqw; top: 0; width: 80cqw; }
+  .ts-lid { position: relative; margin: 0 3cqw; height: 49.5cqw; padding: 1.4cqw; border-radius: 2.6cqw 2.6cqw 0.6cqw 0.6cqw; background: #0b0b0c; box-shadow: inset 0 0 0 0.25cqw #2c2c2f, 0 0 0 0.2cqw #b8b9bd; }
+  .ts-display { position: relative; height: 100%; overflow: hidden; border-radius: 0.8cqw; background: radial-gradient(60% 70% at 18% 15%, #4a3a35, transparent 70%), radial-gradient(60% 60% at 70% 110%, #2c4a3c, transparent 70%), linear-gradient(160deg, #23252b, #15171b); }
+  .ts-notch { position: absolute; top: 1.4cqw; left: 50%; translate: -50% 0; width: 10cqw; height: 1.3cqw; border-radius: 0 0 0.8cqw 0.8cqw; background: #0b0b0c; }
+  .ts-base { position: relative; height: 1.5cqw; border-radius: 0 0 1.6cqw 1.6cqw; background: linear-gradient(#e8e9eb, #c4c5c9 45%, #8f9095); }
+  .ts-base::after { content: ''; position: absolute; top: 0; left: 50%; translate: -50% 0; width: 13cqw; height: 0.5cqw; border-radius: 0 0 0.6cqw 0.6cqw; background: #a6a7ab; }
+  .ts-menubar { display: flex; gap: 1.6cqw; align-items: center; height: 2.6cqw; padding: 0 1.6cqw; font-size: 1.05cqw; background: rgb(0 0 0 / 0.25); }
+  .ts-menubar i { margin-left: auto; width: 1.6cqw; height: 1.2cqw; border-radius: 0.3cqw; background: #5a5b60; }
+  .ts-window { position: absolute; right: 2cqw; top: 4.4cqw; width: 44cqw; height: 35cqw; overflow: hidden; border-radius: 1cqw; background: #1c1c1e; box-shadow: 0 0 0 0.12cqw rgb(255 255 255 / 0.12); }
+  .ts-drop { position: absolute; inset: 3cqw 4cqw 11cqw; display: grid; place-items: center; padding: 0 3cqw; border: 0.12cqw dashed #5a5b60; border-radius: 1.2cqw; font-size: 1.15cqw; text-align: center; color: #a1a1a6; animation-name: ts-drop; }
+  .ts-hint { position: absolute; left: 0; right: 0; bottom: 3.6cqw; font-size: 1.15cqw; text-align: center; color: #a1a1a6; }
+  .ts-card { position: absolute; left: 50%; top: 46%; width: 15cqw; aspect-ratio: 4 / 3; margin: -5.6cqw 0 0 -7.5cqw; border-radius: 1.3cqw; background: repeating-radial-gradient(circle at 50% 50%, #5b7899 0 0.55cqw, #26313f 0.55cqw 1.25cqw); box-shadow: 0 0 0 0.12cqw rgb(255 255 255 / 0.28), 0 1.6cqw 3cqw -1cqw rgb(0 0 0 / 0.8); will-change: transform; }
+  .ts-card-mac { animation-name: ts-card-mac; }
+  .ts-card-phone { top: 52%; width: 12.5cqw; margin: -4.7cqw 0 0 -6.25cqw; animation-name: ts-card-phone; }
+  /* The light a throw leaves in, and lands in: a soft spectral glow at the screen edge. */
+  .ts-flare { position: absolute; top: 46%; width: 22cqw; height: 26cqw; margin-top: -13cqw; border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, #fff7e6, #ffb347 22%, #ff4f8b 45%, #8b7bff 70%, transparent); will-change: opacity; }
+  .ts-flare-mac { left: -11cqw; animation-name: ts-flare-mac; }
+  .ts-flare-phone { right: -11cqw; animation-name: ts-flare-phone; }
+  .ts-toast { position: absolute; left: 50%; translate: -50% 0; padding: 0.5cqw 1.4cqw; border-radius: 99px; background: #3a3a3c; font-size: 1.15cqw; font-weight: 600; white-space: nowrap; opacity: 0; }
+  .ts-toast-mac { top: 2.4cqw; animation-name: ts-toast-mac; }
+  .ts-toast-phone { top: 24%; font-size: 1.05cqw; animation-name: ts-toast-phone; }
+  /* The iPhone, drawn to scale (1206 x 2622 screen), with a titanium band and side buttons. */
+  .ts-phone { position: absolute; left: 1cqw; bottom: 0; width: 20.5cqw; aspect-ratio: 1206 / 2622; padding: 0.9cqw; border-radius: 5cqw; background: linear-gradient(150deg, #8a8a90, #2a2a2e 28%, #3a3a3f 62%, #9a9aa0); box-shadow: inset 0 0 0 0.15cqw rgb(255 255 255 / 0.32), inset 0 0 0 0.45cqw #0a0a0b, 0 2cqw 4cqw -1.5cqw rgb(0 0 0 / 0.6); }
+  .ts-phone::before, .ts-phone::after { content: ''; position: absolute; width: 0.4cqw; border-radius: 0.2cqw; background: #55555a; }
+  .ts-phone::before { left: -0.35cqw; top: 18%; height: 7%; box-shadow: 0 7.5cqw 0 #55555a, 0 12.8cqw 0 #55555a; }
+  .ts-phone::after { right: -0.35cqw; top: 27%; height: 11%; }
+  .ts-screen { position: relative; height: 100%; overflow: hidden; border-radius: 4.2cqw; background: #000; }
+  .ts-status { display: flex; justify-content: space-between; align-items: center; padding: 1.7cqw 2.4cqw 0 2.9cqw; font-size: 1.2cqw; font-weight: 600; }
+  .ts-status i { width: 2.2cqw; height: 1.1cqw; border-radius: 0.35cqw; border: 0.15cqw solid rgb(255 255 255 / 0.5); background: linear-gradient(90deg, #fff 70%, transparent 70%) content-box; padding: 0.12cqw; }
+  .ts-island { position: absolute; top: 1.2cqw; left: 50%; translate: -50% 0; width: 6.5cqw; height: 1.9cqw; border-radius: 99px; background: #000; box-shadow: 0 0 0 0.1cqw rgb(255 255 255 / 0.06); }
+  .ts-chip { display: block; width: max-content; margin: 2cqw auto 0; padding: 0.6cqw 1.3cqw; border-radius: 99px; background: #1c1c1e; box-shadow: inset 0 0 0 0.1cqw rgb(255 255 255 / 0.12); font-size: 1.05cqw; color: #a1a1a6; }
+  .ts-chip b { color: #fff; }
+  .ts-screen .ts-hint { bottom: 3.4cqw; font-size: 1.05cqw; }
+
+  @keyframes ts-card-phone {
+    0%, 14% { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+    18% { transform: translate(-0.6cqw, -0.4cqw) scale(1.05) rotate(-2deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    25%, 58% { transform: translate(24cqw, -2cqw) rotate(12deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    70%, 100% { transform: none; }
+  }
+  @keyframes ts-card-mac {
+    0%, 23% { transform: translate(-38cqw, 2cqw) rotate(-10deg); animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+    35%, 50% { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+    53% { transform: scale(1.05); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    62%, 100% { transform: translate(-38cqw, 1cqw) rotate(-8deg); }
+  }
+  @keyframes ts-flare-phone { 0%, 17% { opacity: 0; } 22% { opacity: 0.95; } 31%, 57% { opacity: 0; } 64% { opacity: 0.9; } 74%, 100% { opacity: 0; } }
+  @keyframes ts-flare-mac { 0%, 21% { opacity: 0; } 27% { opacity: 0.95; } 38%, 53% { opacity: 0; } 59% { opacity: 0.9; } 67%, 100% { opacity: 0; } }
+  @keyframes ts-drop { 0%, 24% { opacity: 1; } 30%, 58% { opacity: 0; } 66%, 100% { opacity: 1; } }
+  @keyframes ts-toast-mac { 0%, 34% { opacity: 0; transform: translateY(-0.6cqw); } 38%, 49% { opacity: 1; transform: none; } 52%, 100% { opacity: 0; } }
+  @keyframes ts-toast-phone { 0%, 70% { opacity: 0; transform: translateY(-0.6cqw); } 74%, 92% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; } }
   .work-thumb .phone, .work-preview .phone { position: relative; top: auto; left: auto; transform: none; }
   .work-thumb .browser, .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
   .work-thumb .phone { width: min(62%, 240px); }
@@ -134,7 +191,7 @@
     .work-preview .phone { flex: none; width: min(100cqw, (100cqh - 64px) * 0.46); }
     .work-preview .browser { flex: none; width: min(100cqw, (100cqh - 92px) * 1.6); }
     .work-preview .orb { width: min(100cqw, 100cqh - 64px); }
-    .work-preview .scene { flex: none; width: min(100cqw, (100cqh - 64px) * 1000 / 545); }
+    .work-preview .ts { flex: none; width: min(100cqw, (100cqh - 64px) * 100 / 51); }
     .work-stage:hover .phone, .work-stage:hover .browser { translate: 0 -6px; }
     .work-cap { display: flex; gap: 10px; align-items: baseline; font-size: 15px; white-space: nowrap; }
     .work-cap b { font-weight: 600; }

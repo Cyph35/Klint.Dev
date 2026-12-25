@@ -54,9 +54,9 @@ export interface Project {
   // "browser": wide tile with a browser window (desktop screenshots, about 16:10).
   // "voice": JARVIS's animated orb (components/Orb.tsx) in the work preview; the popup still shows "media".
   frame: 'phone' | 'browser' | 'voice';
-  // Optional: a transparent animated WebP of the app across devices (e.g. iPhone to Mac), shown on the work list instead of
-  // the phone, plus a still frame for when motion is paused or reduced. The popup still shows "media".
-  scene?: { src: string; still: string; alt: string };
+  // Optional: a live scene drawn in code, shown on the work list instead of the phone. "tossi": components/TossiScene.tsx
+  // (iPhone to Mac). The popup still shows "media".
+  scene?: 'tossi';
   device?: string; // optional: what it runs on, shown small next to the name on the work preview (e.g. "iPhone app")
   // Optional: two to four short facts shown as a small grid on wide and voice tiles.
   stats?: { label: string; value: string }[];
@@ -105,11 +105,7 @@ export const content = {
       url: 'https://cyph35.github.io/tossi-site/',
       device: 'iPhone, Mac and Android app',
       frame: 'phone',
-      scene: {
-        src: 'work/tossi-scene.webp',
-        still: 'work/tossi-scene-still.webp',
-        alt: 'Tossi: a photo is flicked from an iPhone, lands on a MacBook, then is dragged back to the iPhone',
-      },
+      scene: 'tossi',
       wide: true,
       media: {
         kind: 'video',
