@@ -1,0 +1,559 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-bg: #ebeae6;
+  --color-tile: #ffffff;
+  --color-soft: #f1f0ec;
+  --color-ink: #191918;
+  --color-muted: #64635e; /* 5.9:1 on tile, 4.9:1 on bg */
+  --color-accent: #d24a24; /* only for big display text */
+  --color-accent-tint: #f8e1d6;
+  --color-live: #2f9e5b;
+  --color-amber: #e39b1b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0a0a0a;
+    --color-tile: #161616;
+    --color-soft: #242423;
+    --color-ink: #ededec;
+    --color-muted: #9a9993; /* 6.3:1 on tile */
+    --color-accent: #ff6a3d;
+    --color-accent-tint: #2e1710;
+    --color-live: #3dd68c;
+  }
+  .project { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+}
+
+@layer base {
+  html {
+    color-scheme: light dark;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-tile);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The grid. Phones: one column. Tablets: two. Wide: four, packed tightly. */
+  .bento {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr;
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: 28px;
+    background: var(--color-tile);
+    animation: rise 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 60ms);
+  }
+  /* Inverted tile: swaps ink and tile colours. */
+  /* Accent tile: a light tint of the accent colour. */
+  .tile-accent { background: var(--color-accent-tint); }
+  .tile-ink { background: var(--color-ink); color: var(--color-tile); --color-muted: color-mix(in srgb, var(--color-tile) 65%, var(--color-ink)); }
+  .intro { min-height: 440px; }
+  .project-tall, .project-feature { min-height: 600px; }
+  .project-wide { min-height: 480px; }
+  .small { min-height: 184px; }
+
+  @media (min-width: 640px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .intro, .contact, .project-wide, .stack, .project-feature { grid-column: span 2; }
+    /* Featured project: text on the left, phone on the right. */
+    .project-feature { min-height: 480px; }
+    .project-feature .project-text { display: flex; flex-direction: column; width: 52%; }
+    .project-feature .feature-steps { margin-top: auto; }
+    .project-feature .phone { top: 28px; width: min(86%, 236px); }
+    .area-tossi .phone { width: min(94%, 340px); }
+  }
+  /* Wide screens: one hand-drawn map, so tiles come in different sizes. Each word is a tile
+     (projects use their id from content.ts). To move a tile, move its word; a new project needs a word here. */
+  @media (min-width: 1024px) {
+    .bento {
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      grid-template-areas:
+        "intro   intro   tossi   tossi"
+        "intro   intro   tossi   tossi"
+        "ach     ach     tossi   tossi"
+        "cots    cots    cots    jarvis"
+        "cots    cots    cots    jarvis"
+        "mora    inkling inkling jarvis"
+        "mora    inkling inkling edu"
+        "mora    tools   tools   tools"
+        "side    contact contact contact";
+    }
+    .tile { min-height: 0; }
+    .intro { grid-area: intro; }
+    .area-tossi { grid-area: tossi; }
+    .area-cots { grid-area: cots; }
+    .area-jarvis { grid-area: jarvis; }
+    .area-mora { grid-area: mora; }
+    .area-inkling { grid-area: inkling; }
+    .achievements { grid-area: ach; }
+    .education { grid-area: edu; }
+    .stack { grid-area: tools; }
+    .stack > h2 { width: 22%; flex-shrink: 0; }
+    .side { grid-area: side; }
+    /* Achievements strip: the cycling one on the left, the full list on the right. */
+    .achievements { display: flex; gap: 24px; }
+    .ach-list { display: grid; align-content: center; gap: 8px; flex: 1; padding-left: 24px; border-left: 1px solid color-mix(in srgb, currentColor 12%, transparent); font-size: 14px; line-height: 20px; }
+    .ach-list li { color: var(--color-muted); transition: color 400ms ease-out, box-shadow 400ms ease-out; }
+    .ach-list li { padding-left: 10px; box-shadow: inset 2px 0 transparent; }
+    .ach-list li.on { color: var(--color-ink); box-shadow: inset 2px 0 var(--color-accent); }
+    .ach-list li span { color: var(--color-accent); }
+    .contact { grid-area: contact; }
+    /* JARVIS is tall and narrow here: bars share the width. */
+    .area-jarvis .wave { gap: 3px; }
+    .area-jarvis .wave span { flex: 1; width: auto; max-width: 7px; }
+  }
+
+  /* One rule for every screen: it rises from the bottom edge of its tile, inset evenly left and right,
+     and only the bottom runs off the tile. Phones are sized so they always reach past the bottom. */
+  /* A phone drawn around a screenshot or video. */
+  .phone {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(80%, 240px);
+    aspect-ratio: 1206 / 2622;
+    padding: 6px;
+    border-radius: 44px;
+    background: #0d0d0d;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 40px 60px -30px rgb(0 0 0 / 0.55);
+    transform: translateX(-50%);
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .phone > :not(button) {
+    overflow: hidden;
+    border-radius: 38px;
+  }
+
+  /* A browser window around a desktop screenshot. */
+  .browser {
+    position: absolute;
+    top: 0;
+    left: 24px;
+    width: calc(100% - 48px);
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow:
+      0 0 0 1px rgb(0 0 0 / 0.08),
+      0 40px 60px -30px rgb(0 0 0 / 0.6);
+    transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .browser-bar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    background: #efefec;
+  }
+  .browser-bar span { width: 9px; height: 9px; border-radius: 999px; background: #d3d3cf; }
+  .browser-screen { position: relative; aspect-ratio: 16 / 10; }
+
+  .tile-stats { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+  .feature-actions { padding-top: 20px; }
+  /* Achievements: one segment per item; the showing one fills while it is on screen. */
+  .ach-bar { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
+  .ach-bar span { height: 3px; border-radius: 9px; background: color-mix(in srgb, currentColor 14%, transparent); overflow: hidden; }
+  .ach-bar .done { background: var(--color-accent); }
+  .ach-bar .run { background: linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 0 100% no-repeat, color-mix(in srgb, currentColor 14%, transparent); animation: fill 3.5s linear forwards; }
+  @keyframes fill { to { background-size: 100% 100%, auto; } }
+  .voice-top { margin-bottom: auto; }
+  .voice-top .tile-stats { padding: 0; }
+  @media (max-width: 1023px) { .ach-list { display: none; } }
+  .stack-list { display: grid; align-content: start; }
+  .stack-row {
+    display: grid;
+    gap: 4px;
+    padding: 12px 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .stack-row:first-child { border-top: 0; padding-top: 0; }
+  @media (min-width: 640px) { .stack-row { grid-template-columns: 124px 1fr; align-items: baseline; gap: 12px; } }
+  .stack-item { transition: color 200ms ease-out; }
+  .stack-item:hover { color: var(--color-accent); }
+  .feature-steps { gap: 10px; font-size: 14px; line-height: 20px; }
+  .feature-dot { flex-shrink: 0; width: 6px; height: 6px; margin: 7px 8px 0; border-radius: 999px; background: currentColor; opacity: 0.5; }
+  .feature-num {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 11%, transparent);
+    font-size: 13px;
+  }
+
+  /* Makes a link cover its whole tile. */
+  .stretch::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 23px;
+  }
+  /* Inside the shared side-projects tile, each name covers only its own row. */
+  .side-item { position: relative; }
+  .side-open::after { inset: -6px; border-radius: 12px; }
+
+  /* Focus ring follows the tile's text colour, so it shows on black and cream tiles. */
+  .project :focus-visible, .tile-ink :focus-visible { outline-color: currentColor; }
+  .stretch:focus-visible::after {
+    outline: 2px solid currentColor;
+    outline-offset: -5px;
+  }
+
+  .pill {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pill-dark { background: rgb(255 255 255 / 0.12); }
+  .pill-light { background: rgb(0 0 0 / 0.07); }
+
+  .btn {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 150ms ease-out, opacity 150ms ease-out;
+  }
+  .btn-solid { background: var(--color-ink); color: var(--color-tile); }
+  .btn-solid:hover { opacity: 0.85; }
+  .btn-soft { background: var(--color-soft); }
+  .btn-soft:hover { background: color-mix(in srgb, var(--color-soft), var(--color-ink) 8%); }
+
+  .link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+    text-decoration-color: color-mix(in srgb, currentColor 30%, transparent);
+    transition: text-decoration-color 150ms ease-out;
+  }
+  .link:hover { text-decoration-color: currentColor; }
+
+  .pulse { animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+  /* Hover: only with a mouse and when motion is fine. "translate" is used, not "transform",
+     because the entrance animation owns "transform". */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tile { transition: translate 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .tile:hover { translate: 0 -4px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.4); }
+    .tile:hover .phone { transform: translate(-50%, -12px) rotate(-1.5deg); }
+    .side-item { transition: translate 400ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .side-item:hover { translate: 4px 0; }
+    .tile:hover .browser { transform: translateY(-10px); }
+    .shift { transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .tile:hover .shift { translate: 6px 0; }
+    .wiggle { transition: rotate 500ms cubic-bezier(0.34, 1.56, 0.64, 1), scale 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .tile:hover .wiggle { rotate: -8deg; scale: 1.08; }
+    .chip { transition: translate 200ms ease-out, background-color 200ms ease-out; }
+    .chip:hover { translate: 0 -2px; background: color-mix(in srgb, currentColor 22%, transparent); }
+  }
+
+  /* Pause buttons: always visible on touch; on mouse devices, on tile hover or keyboard focus. */
+  @media (hover: hover) {
+    .tile .pause { opacity: 0; transition: opacity 150ms ease-out; }
+    .tile:hover .pause, .tile .pause:focus-visible { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tile, .pulse { animation: none; }
+    .phone, .browser, .link, .btn { transition: none; }
+  }
+}
+
+/* Voice tile (JARVIS): a waveform and the thing you can say. */
+@layer components {
+  .voice { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; padding: 0 24px 28px; }
+  .voice .wave { height: 120px; gap: 6px; }
+  .voice .wave span { width: 7px; height: calc(var(--h) * 3.6px); }
+  .wave { display: flex; align-items: center; gap: 4px; height: 64px; }
+  .wave span {
+    width: 5px;
+    height: calc(var(--h) * 2px);
+    border-radius: 999px;
+    background: #7dd3fc;
+    opacity: 0.85;
+    animation: talk 1.4s ease-in-out infinite;
+    animation-delay: calc(var(--k) * -70ms);
+  }
+  .wave-still span, .wave-mini span { animation: none; }
+  .wave-mini { height: 100%; justify-content: center; gap: 2px; }
+  .wave-mini span { width: 2px; height: calc(var(--h) * 0.9px); }
+  .wave-mini span:nth-child(odd) { display: none; }
+  @keyframes talk { 50% { scale: 1 0.35; } }
+
+  /* App icons on the first tile. */
+  .shelf-app { position: relative; z-index: 2; display: block; width: 100%; text-align: center; }
+  .shelf-icon {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    width: 100%;
+    max-width: 56px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06), 0 6px 14px -8px rgb(0 0 0 / 0.4);
+    transition: translate 300ms cubic-bezier(0.16, 1, 0.3, 1), scale 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .shelf-app:focus-visible { outline: none; }
+  .shelf-app:focus-visible .shelf-icon { outline: 2px solid currentColor; outline-offset: 2px; }
+
+  /* The popup. The dialog fills the screen; clicking outside the panel closes it. */
+  .detail {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 24px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: transparent;
+    color: inherit;
+  }
+  .detail::backdrop { background: rgb(10 10 10 / 0.45); backdrop-filter: blur(6px); }
+  html:has(.detail[open]) { overflow: hidden; }
+  /* Popup colours, fonts and corners come from --t-* (set per app in content.ts); these are the site defaults. */
+  .detail-panel {
+    --t-bg: var(--color-tile);
+    --t-surface: var(--color-soft);
+    --t-text: var(--color-ink);
+    --t-muted: var(--color-muted);
+    --t-accent: var(--color-ink);
+    --t-on: var(--color-tile);
+    --t-font: var(--font-sans);
+    --t-display: var(--font-sans);
+    --t-r: 18px;
+    position: relative;
+    overflow: hidden;
+    view-transition-name: detail;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px;
+    border-radius: 28px;
+    background: var(--t-bg);
+    color: var(--t-text);
+    font-family: var(--t-font);
+  }
+  .detail-dark { --t-bg: var(--color-ink); --t-text: var(--color-tile); --t-surface: color-mix(in srgb, var(--color-tile) 10%, var(--color-ink)); --t-muted: color-mix(in srgb, var(--color-tile) 65%, var(--color-ink)); }
+  @media (min-width: 640px) { .detail { padding: 48px 24px; } .detail-panel { padding: 36px; } }
+  .detail-title {
+    font-family: var(--t-display);
+    font-size: 40px;
+    line-height: 44px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .detail-card { padding: 16px; border-radius: var(--t-r); background: var(--t-surface); }
+  .detail-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: max(var(--t-r), 0px);
+    background: color-mix(in srgb, var(--t-text) 10%, transparent);
+    font-size: 14px;
+    font-weight: 600;
+    transition: opacity 150ms ease-out;
+  }
+  .detail-btn:hover { opacity: 0.85; }
+  .detail-btn-solid { background: var(--t-accent); color: var(--t-on); }
+  .detail-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    transition: background-color 150ms ease-out;
+  }
+  .detail-close:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
+  .detail-strip { display: flex; gap: 14px; margin: 0 -24px; padding: 0 24px 8px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 24px; }
+  @media (min-width: 640px) { .detail-strip { margin: 0 -36px; padding: 0 36px 8px; scroll-padding: 36px; } }
+  .detail-strip > li { scroll-snap-align: start; flex-shrink: 0; }
+  .detail-phone {
+    width: 220px;
+    aspect-ratio: 1206 / 2622;
+    object-fit: cover;
+    border-radius: 30px;
+    background: #0d0d0d;
+    border: 5px solid #0d0d0d;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-text) 14%, transparent);
+  }
+  video.detail-phone { width: 260px; }
+  .detail-wide { width: 100%; border-radius: var(--t-r); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-text) 12%, transparent); }
+  .greet-wave { height: 56px; }
+  .greet-wave span { background: var(--t-accent); }
+
+  /* Each app's signature, kept small. */
+  .detail-panel[data-app="tossi"]::after { /* Tossi's edge light: the pastel spectrum, at the right edge */
+    content: "";
+    position: absolute;
+    top: 10%;
+    right: -60px;
+    width: 120px;
+    height: 80%;
+    border-radius: 999px;
+    background: linear-gradient(#ffe680, #ffa680, #ff809f, #d580ff, #8099ff, #80eeff, #80ffbf);
+    filter: blur(40px);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .detail-panel[data-app="jarvis"] { border-radius: 0; box-shadow: inset 0 0 0 1px rgb(140 230 255 / 0.55); }
+  .detail-panel[data-app="jarvis"] .detail-card { box-shadow: inset 0 0 0 1px rgb(140 230 255 / 0.25); }
+  .detail-panel[data-app="jarvis"] .detail-title { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; font-weight: 600; }
+  .detail-panel[data-app="cots"] { border-radius: 12px; }
+  .detail-panel[data-app="cots"] .detail-card { box-shadow: inset 0 0 0 1px #e3e7eb; }
+  .detail-panel[data-app="Weekly Stars"] .detail-title, .detail-panel[data-app="inkling"] .detail-title, .detail-panel[data-app="Study Planner"] .detail-title { font-weight: 400; letter-spacing: -0.01em; font-size: 46px; }
+  .detail-panel[data-app="inkling"] .detail-title { font-weight: 600; color: #b43524; }
+
+  ::view-transition-group(detail) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+  ::view-transition-old(detail), ::view-transition-new(detail) { height: 100%; width: 100%; object-fit: cover; object-position: top; }
+  ::view-transition-old(detail) { animation: vt-out 180ms ease-out both; }
+  @keyframes vt-out { to { opacity: 0; } }
+  ::view-transition-group(root) { animation-duration: 300ms; }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .tile:hover .plus { rotate: 90deg; opacity: 1; }
+    .plus { transition: rotate 400ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease-out; }
+    .shelf-app:hover .shelf-icon { translate: 0 -3px; scale: 1.06; }
+    .tile:hover .voice .wave span { background: #a5e4ff; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wave span { animation: none; }
+  }
+}
+
+@layer components {
+  /* Skeleton: a soft shimmer behind pictures until they arrive (the picture covers it). */
+  .skeleton, .shelf-icon img, .detail-phone, .detail-wide {
+    background: linear-gradient(100deg, rgb(128 128 128 / 0.14) 30%, rgb(128 128 128 / 0.26) 50%, rgb(128 128 128 / 0.14) 70%) 0 0 / 300% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+  @keyframes shimmer { to { background-position: -150% 0; } }
+  .skeleton:has(img[data-loaded]), [data-loaded] { animation: none; background: none; }
+  .detail-phone[data-loaded] { background: #0d0d0d; }
+
+  /* Press: things shrink a little under the finger or mouse. */
+  .btn, .detail-btn, .detail-close, .shelf-icon { transition-property: background-color, opacity, translate, scale; }
+  .btn:active, .detail-btn:active, .detail-close:active { scale: 0.96; }
+  .shelf-app:active .shelf-icon { scale: 0.92; }
+  .tile { transition: translate 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1), scale 160ms ease-out; }
+  .tile:has(.stretch:active) { scale: 0.985; }
+
+  /* Shown when the browser is offline and the page came from the saved copy. */
+  .offline-note {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    z-index: 40;
+    translate: -50% 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-tile);
+    font-size: 13px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton, .shelf-icon img, .detail-phone, .detail-wide { animation: none; }
+    .tile:has(.stretch:active), .btn:active, .detail-btn:active, .shelf-app:active .shelf-icon { scale: none; }
+  }
+}
+
+@layer components {
+  /* Lazy susan on the intro tile (wide screens only; phones keep the icon row). */
+  .susan { display: none; }
+  @media (min-width: 1024px) {
+    .susan { display: block; position: absolute; inset: 0; pointer-events: none; }
+    .susan-plate {
+      position: absolute;
+      top: 50%;
+      right: -150px;
+      width: 300px;
+      height: 300px;
+      margin-top: -150px;
+      border-radius: 999px;
+      border: 1px dashed color-mix(in srgb, currentColor 12%, transparent);
+      background: radial-gradient(circle, color-mix(in srgb, currentColor 5%, transparent), transparent 65%);
+    }
+    .susan-icon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(0 0 0 / 0.06);
+      pointer-events: auto;
+      cursor: pointer;
+    }
+  }
+}

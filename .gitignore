@@ -1,0 +1,16 @@
+node_modules
+dist
+.next
+out
+.DS_Store
+.env*
+next-env.d.ts
+.impeccable/questions
+.impeccable/mocks
+.impeccable/review
+
+# tool scratch
+.taste-skill
+.impeccable
+*.tsbuildinfo
+public/resume.pdf
