@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { content, type Project } from '../content';
 import { useOpenDetail, warm } from './Dialog';
+import { Orb } from './Orb';
 import { AutoVideo, PauseButton, Prompts, Slides, usePlayback } from './Tile';
 
 // The work list. Wide screens: names on the left, and a preview on the right that swaps
@@ -41,20 +42,26 @@ export function WorkIndex() {
               {/* First two parts only: the full stack is in the popup. */}
               <span className="work-meta">{x.platform?.split(' · ').slice(0, 2).join(' · ')}</span>
             </button>
-            <div aria-hidden="true" className="work-thumb">
+            {/* The picture opens the popup too; the button above is the keyboard and screen reader way in. */}
+            <div aria-hidden="true" className="work-thumb" onClick={() => open(x.id)}>
               <Media p={x} stopped={play.stopped} />
             </div>
           </li>
         ))}
       </ol>
 
-      {/* Only the device: no card around it, no caption (the name is in the list, the rest in the popup). */}
+      {/* Only the device, centred, with its name floating under it. Clicking it opens the popup
+          (the list buttons are the keyboard and screen reader way in, so this one is hidden from them). */}
       <div className={`work-preview frame-${p.frame}`}>
-        <div aria-hidden="true">
+        <div aria-hidden="true" className="work-stage" onClick={() => open(p.id)}>
           {projects.map((x, k) => (
             <div key={x.id} className={`work-shot ${k === on ? 'on' : ''}`}>
               {/* Hidden ones stay still, so only the showing project moves. */}
               <Media p={x} stopped={play.stopped || k !== on} />
+              <span className="work-cap">
+                <b>{x.name}</b>
+                {x.device && <span>{x.device}</span>}
+              </span>
             </div>
           ))}
         </div>
@@ -64,8 +71,9 @@ export function WorkIndex() {
   );
 }
 
-// A project's moving picture in its frame: phone, browser window, or the voice waveform.
+// A project's moving picture in its frame: phone, browser window, or JARVIS's orb.
 function Media({ p, stopped }: { p: Project; stopped: boolean }) {
+  if (p.frame === 'voice') return <Orb stopped={stopped} />;
   const m = p.media;
   const inner =
     m.kind === 'slides' ? (

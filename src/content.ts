@@ -52,8 +52,9 @@ export interface Project {
   icon?: string; // optional: app icon for the row on the first tile, a square image in public/icons/
   // "phone": tall tile with a phone (phone screenshots, about 9:19.5).
   // "browser": wide tile with a browser window (desktop screenshots, about 16:10).
-  // "voice": wide tile with a waveform; use it with media kind "prompts".
+  // "voice": JARVIS's animated orb (components/Orb.tsx) in the work preview; the popup still shows "media".
   frame: 'phone' | 'browser' | 'voice';
+  device?: string; // optional: what it runs on, shown small next to the name on the work preview (e.g. "iPhone app")
   // Optional: two to four short facts shown as a small grid on wide and voice tiles.
   stats?: { label: string; value: string }[];
   wide?: boolean; // optional: phone projects only. A wide tile with the phone beside the text instead of a tall tile.
@@ -99,6 +100,7 @@ export const content = {
         { label: 'Transfer', value: 'Device to device, encrypted' },
       ],
       url: 'https://cyph35.github.io/tossi-site/',
+      device: 'iPhone, Mac and Android app',
       frame: 'phone',
       wide: true,
       media: {
@@ -144,6 +146,7 @@ export const content = {
       platform: 'Capstone · with DENR XII · Python · YOLO · React',
       status: 'in-progress',
       url: 'https://cyph35.github.io/COTS-WEBSITE/',
+      device: 'Web app',
       frame: 'browser',
       media: {
         kind: 'slides',
@@ -179,6 +182,7 @@ export const content = {
       blurb: 'A fatigue check senior high students take after exams.',
       platform: 'Built for a STEM research study · React · Express · Supabase',
       status: 'paused',
+      device: 'Web app',
       frame: 'browser',
       media: {
         kind: 'slides',
@@ -224,7 +228,8 @@ export const content = {
         { label: 'Model', value: 'Qwen3.5 4B' },
         { label: 'Tests', value: '306 passing' },
       ],
-      frame: 'browser',
+      device: 'Mac app',
+      frame: 'voice',
       media: {
         kind: 'slides',
         srcs: ['work/jarvis-ui.jpg'],
@@ -260,6 +265,7 @@ export const content = {
       blurb: 'Track spending and savings. Works offline.',
       platform: 'Team project · React · Capacitor · SQLite',
       status: 'in-progress',
+      device: 'Phone app',
       frame: 'phone',
       media: {
         kind: 'slides',
@@ -303,6 +309,7 @@ export const content = {
         { label: 'Saves from', value: 'YouTube, Instagram, X and more' },
         { label: 'Mascot', value: 'Mr. Ink, ~530 costumes' },
       ],
+      device: 'iPhone app',
       frame: 'phone',
       wide: true,
       media: {

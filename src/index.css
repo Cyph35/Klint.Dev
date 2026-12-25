@@ -77,7 +77,8 @@
   .work-name { font-size: clamp(36px, 10vw, 48px); line-height: 1.05; font-weight: 600; letter-spacing: -0.045em; }
   .work-meta { font-size: 14px; color: var(--color-muted); text-wrap: pretty; }
   /* Pictures are the device alone (phone or window): no card around them, nothing cut off. */
-  .work-thumb { display: flex; justify-content: center; margin-top: 20px; }
+  .work-thumb { display: flex; justify-content: center; margin-top: 20px; cursor: pointer; }
+  .orb { display: block; aspect-ratio: 1; width: min(100%, 320px); }
   .work-thumb .phone, .work-preview .phone { position: relative; top: auto; left: auto; transform: none; }
   .work-thumb .browser, .work-preview .browser { position: relative; top: auto; left: auto; width: 100%; }
   .work-thumb .phone { width: min(62%, 240px); }
@@ -86,7 +87,7 @@
   .work .voice .wave { gap: 3px; }
   .work .voice .wave span { flex: 1; width: auto; max-width: 7px; }
   @media (min-width: 1024px) {
-    .work { container-type: inline-size; display: grid; grid-template-columns: 1fr minmax(360px, 40%); gap: 40px; align-items: start; padding: 32px 12px 56px; }
+    .work { display: grid; grid-template-columns: 1fr minmax(360px, 40%); gap: 40px; padding: 32px 12px 56px; }
     .work-row { padding: 0; }
     .work-btn { grid-template-columns: 36px 1fr auto; align-items: baseline; gap: 16px; padding: 22px 0; }
     .work-num { display: block; font-size: 13px; color: var(--color-muted); }
@@ -101,26 +102,45 @@
     .work-row.on .work-name { color: var(--color-ink); translate: 10px 0; }
     .work-meta { white-space: nowrap; text-align: right; }
     .work-thumb { display: none; }
+    /* The panel is as tall as the list (capped to the screen) and the device is sized from it,
+       so every device sits centred with its name under it and nothing is cut off. */
     .work-preview {
       display: block;
       position: sticky;
       top: 20px;
-      height: min(600px, calc(100vh - 40px));
-      transition: height 450ms cubic-bezier(0.16, 1, 0.3, 1);
+      align-self: start;
+      height: min(100%, calc(100vh - 40px));
+      min-height: 420px;
+      container-type: size;
     }
-    /* Height follows the device. A window is the panel width (max(360px, 40cqw), the grid column) at 16:10
-       plus its 28px bar; 56px below each device holds the pause button. */
-    .work-preview.frame-browser { height: calc(max(360px, 40cqw) * 0.625 + 84px); }
-    .work-preview.frame-voice { height: 420px; }
-    .work-shot { position: absolute; inset: 0 0 56px; display: grid; place-items: center; opacity: 0; translate: 0 24px; transition: opacity 300ms ease-out, translate 450ms cubic-bezier(0.16, 1, 0.3, 1); }
-    .work-shot.on { opacity: 1; translate: 0 0; }
-    /* Width from the height (phone screens are 1206 x 2622), so a video inside cannot stretch it. */
-    .work-preview .phone { width: calc((min(600px, 100vh - 40px) - 56px) * 0.46); }
+    .work-stage { position: absolute; inset: 0; cursor: pointer; }
+    .work-shot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      opacity: 0;
+      visibility: hidden;
+      translate: 0 24px;
+      transition: opacity 300ms ease-out, translate 450ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 300ms;
+    }
+    .work-shot.on { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+    /* 64px under each device holds its name. Phone screens are 1206 x 2622, windows 16:10 plus a 28px bar. */
+    .work-preview .phone { flex: none; width: min(100cqw, (100cqh - 64px) * 0.46); }
+    .work-preview .browser { flex: none; width: min(100cqw, (100cqh - 92px) * 1.6); }
+    .work-preview .orb { width: min(100cqw, 100cqh - 64px); }
+    .work-stage:hover .phone, .work-stage:hover .browser { translate: 0 -6px; }
+    .work-cap { display: flex; gap: 10px; align-items: baseline; font-size: 15px; white-space: nowrap; }
+    .work-cap b { font-weight: 600; }
+    .work-cap span { color: var(--color-muted); }
     /* No card behind it, so the pause button takes the page's colours (beats its utility classes). */
-    .work-preview .pause { background: color-mix(in srgb, var(--color-ink) 10%, transparent) !important; color: var(--color-ink) !important; }
+    .work-preview .pause { right: 0 !important; bottom: 0 !important; background: color-mix(in srgb, var(--color-ink) 10%, transparent) !important; color: var(--color-ink) !important; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .work, .work-name, .work-shot, .work-preview { animation: none; transition: none; }
+    .work, .work-name, .work-shot, .work-preview, .work-preview .phone, .work-preview .browser { animation: none; transition: none; }
   }
 
   /* One rule for every screen: it rises from the bottom edge of its tile, inset evenly left and right,

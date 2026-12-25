@@ -22,11 +22,11 @@ The page is: the intro tile (app icons and the turning lazy susan), the work lis
 **Add a project** (4 steps):
 
 1. In `projects`, copy an existing `{ ... }` object and paste it below.
-2. Change `id` (short, lowercase, no spaces, unique), `name`, `blurb`, `platform` and `status`. Add a `url` if the project has a link.
+2. Change `id` (short, lowercase, no spaces, unique), `name`, `blurb`, `platform`, `device` (shown under the preview, e.g. `'iPhone app'`) and `status`. Add a `url` if the project has a link.
 3. Put its screenshots or a short screen recording in `public/work/`, then set `media`:
    - screenshots: `{ kind: 'slides', srcs: ['work/a.jpg', 'work/b.jpg'], alt: 'what they show' }`
    - video: `{ kind: 'video', src: 'work/app.mp4', poster: 'work/app.jpg', alt: 'what it shows' }`
-   - no pictures (voice apps): `frame: 'voice'` with `{ kind: 'prompts', items: [{ say: 'Brief me', does: 'what happens' }] }`
+   - `frame` is `'phone'`, `'browser'` (desktop screenshots) or `'voice'` (JARVIS's animated orb, `components/Orb.tsx`, on the work list; its popup still shows `media`)
    Phone-shaped images work best (about 9:19.5). Keep videos short, muted and small (under 1 MB).
 4. Pick `colors` from the app itself, add `details` for its popup, then run `npm test`.
 

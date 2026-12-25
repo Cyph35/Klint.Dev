@@ -57,7 +57,7 @@ export function DetailBody({ id, close }: { id: string; close: () => void }) {
 function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const m = p.media;
   const gallery = p.details?.gallery;
-  const phone = p.frame !== 'browser';
+  const phone = p.frame === 'phone';
   return (
     <Panel title={p.name} close={close} theme={p.theme} app={p.id}>
       <Lead text={p.blurb} />
