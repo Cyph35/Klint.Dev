@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { content, statusLabel } from './content.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const okHref = (href: string) => /^https:\/\//.test(href) || href.startsWith('mailto:') || /^\/(?!\/)/.test(href);
+const external = (href: string) => /^https:\/\//.test(href) || href.startsWith('mailto:');
+// Site files are written without a leading "/" so the site also works in a sub-folder (GitHub Pages).
+const okHref = (href: string) => external(href) || /^[\w-]+(\/[\w.-]+)*\.\w+$/.test(href);
 
 test('project ids are unique', () => {
   const ids = content.projects.map((p) => p.id);
@@ -33,7 +35,7 @@ test('names are not empty', () => {
 
 test('photo file exists in public/', () => {
   if (!content.photo) return;
-  assert.ok(existsSync(`${root}public${content.photo.src}`), content.photo.src);
+  assert.ok(existsSync(`${root}public/${content.photo.src}`), content.photo.src);
 });
 
 test('every picture and video file exists in public/', () => {
@@ -43,7 +45,10 @@ test('every picture and video file exists in public/', () => {
     ...(p.details?.greeting ? [p.details.greeting.src] : []),
     ...(p.icon ? [p.icon] : []),
   ]);
-  for (const f of files) assert.ok(existsSync(`${root}public${f}`), f);
+  for (const f of files) {
+    assert.ok(!f.startsWith('/'), `${f}: no leading "/"`);
+    assert.ok(existsSync(`${root}public/${f}`), f);
+  }
 });
 
 test('project colours are 6-digit hex', () => {
@@ -51,7 +56,7 @@ test('project colours are 6-digit hex', () => {
 });
 
 test('site-path links point at files in public/', () => {
-  for (const l of content.links) if (l.href.startsWith('/')) assert.ok(existsSync(`${root}public${l.href}`), l.href);
+  for (const l of content.links) if (!external(l.href)) assert.ok(existsSync(`${root}public/${l.href}`), l.href);
 });
 
 test('index.html matches content (drift guard)', () => {

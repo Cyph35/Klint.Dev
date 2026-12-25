@@ -22,5 +22,5 @@ createRoot(document.getElementById('root')!).render(<App />);
 
 // Keep the last version of the site, so repeat visits open at once and work offline (public/sw.js).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
 }

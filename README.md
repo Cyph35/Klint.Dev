@@ -54,7 +54,11 @@ The preview image is `public/og.jpg` (1200×630). If the headline changes, updat
 
 ## Deploying
 
-Pushing to `main` deploys to Netlify by itself (site `klint-dev`, https://klint-dev.netlify.app). Don't also run `netlify deploy`: each deploy uses credits from the free plan, which all your Netlify sites share. Group changes into fewer pushes.
+Live at https://cyph35.github.io/Klint.Dev/ (GitHub Pages). Pushing to `main` runs `.github/workflows/pages.yml`: it tests, builds with `BASE_PATH=/Klint.Dev/` and publishes. Free, no deploy limit. Watch it under the repo's Actions tab.
+
+Files in `public/` are referenced without a leading `/` (e.g. `work/x.jpg`, `resume.pdf`) so they load from the `/Klint.Dev/` sub-folder. The tests check this.
+
+The old Netlify site (`klint-dev`) is still linked to this repo and tries to build on each push; its free credits ran out on 2026-12-25, so those builds fail until they reset. Don't run `netlify deploy` by hand: each deploy costs credits shared by all your Netlify sites.
 
 ## Before you deploy
 

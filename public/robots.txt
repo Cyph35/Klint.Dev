@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cyph35.github.io/sitemap.xml
+Sitemap: https://cyph35.github.io/Klint.Dev/sitemap.xml

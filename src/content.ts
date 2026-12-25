@@ -1,5 +1,6 @@
 // Everything on the site lives in this file. Edit the text between the quotes.
-// Pictures and videos go in public/work/ and are written here starting with "/".
+// Pictures and videos go in public/work/ and are written here without a leading "/" (e.g. "work/x.jpg"),
+// so they work when the site lives in a sub-folder (GitHub Pages: /Klint.Dev/).
 
 export type Status = 'in-progress' | 'live' | 'paused';
 
@@ -66,7 +67,7 @@ export interface Project {
 
 export interface Link {
   label: string;
-  href: string; // a full https:// address, or a file in public/ starting with "/"
+  href: string; // a full https:// address, or a file in public/ written without a leading "/" (e.g. "resume.pdf")
 }
 
 export const content = {
@@ -76,7 +77,7 @@ export const content = {
   headline: "Hi, I'm Klint. I build apps and websites.",
   status: 'Open to freelance and internships',
   // Optional: round photo on the first tile. The file goes in public/img/.
-  photo: { src: '/img/klint.jpg', alt: 'Klint Lloren' } as { src: string; alt: string } | undefined,
+  photo: { src: 'img/klint.jpg', alt: 'Klint Lloren' } as { src: string; alt: string } | undefined,
 
   // Shown when someone opens the first tile.
   about: [
@@ -88,7 +89,7 @@ export const content = {
   projects: [
     {
       id: 'tossi',
-      icon: '/icons/tossi.png',
+      icon: 'icons/tossi.png',
       name: 'Tossi',
       blurb: 'Flick photos to nearby devices. No account needed.',
       platform: 'iPhone · Mac · Android',
@@ -102,8 +103,8 @@ export const content = {
       wide: true,
       media: {
         kind: 'video',
-        src: '/work/tossi-flow.mp4',
-        poster: '/work/tossi-flow.jpg',
+        src: 'work/tossi-flow.mp4',
+        poster: 'work/tossi-flow.jpg',
         alt: 'Tossi: pick a set of photos, hold them toward the edge where a soft light gathers, flick them to a MacBook',
       },
       colors: { bg: '#000000', text: '#f5f5f4', muted: '#a3a3a0' },
@@ -117,12 +118,12 @@ export const content = {
           'Not in an app store yet.',
         ],
         gallery: [
-          { src: '/work/tossi-step-pick.jpg', caption: 'Pick photos' },
-          { src: '/work/tossi-step-hold.jpg', caption: 'Hold toward the other device' },
-          { src: '/work/tossi-step-flick.jpg', caption: 'Flick to send' },
-          { src: '/work/tossi-step-sending.jpg', caption: 'Sending to the MacBook' },
-          { src: '/work/tossi-step-groups.jpg', caption: 'Send to a group' },
-          { src: '/work/tossi-step-pair.jpg', caption: 'Pair with a six-digit code' },
+          { src: 'work/tossi-step-pick.jpg', caption: 'Pick photos' },
+          { src: 'work/tossi-step-hold.jpg', caption: 'Hold toward the other device' },
+          { src: 'work/tossi-step-flick.jpg', caption: 'Flick to send' },
+          { src: 'work/tossi-step-sending.jpg', caption: 'Sending to the MacBook' },
+          { src: 'work/tossi-step-groups.jpg', caption: 'Send to a group' },
+          { src: 'work/tossi-step-pair.jpg', caption: 'Pair with a six-digit code' },
         ],
       },
       theme: {
@@ -146,7 +147,7 @@ export const content = {
       frame: 'browser',
       media: {
         kind: 'slides',
-        srcs: ['/work/cots-1.jpg', '/work/cots-4.jpg', '/work/cots-3.jpg'],
+        srcs: ['work/cots-1.jpg', 'work/cots-4.jpg', 'work/cots-3.jpg'],
         alt: 'COTS Watch dashboard with demo data: map of survey areas in Sarangani Bay, site levels, survey list',
       },
       colors: { bg: '#0f3b38', text: '#eef6f4', muted: '#9fc6bf' },
@@ -173,7 +174,7 @@ export const content = {
     },
     {
       id: 'focus',
-      icon: '/icons/focus.png',
+      icon: 'icons/focus.png',
       name: 'FOCUS',
       blurb: 'A fatigue check senior high students take after exams.',
       platform: 'Built for a STEM research study · React · Express · Supabase',
@@ -181,7 +182,7 @@ export const content = {
       frame: 'browser',
       media: {
         kind: 'slides',
-        srcs: ['/work/focus-1.jpg', '/work/focus-2.jpg', '/work/focus-3.jpg'],
+        srcs: ['work/focus-1.jpg', 'work/focus-2.jpg', 'work/focus-3.jpg'],
         alt: 'FOCUS screens: the start page, how it works, and the consent form',
       },
       colors: { bg: '#f5efe0', text: '#4f3f37', muted: '#6e5d54' },
@@ -195,9 +196,9 @@ export const content = {
           'React, Express and Supabase (PostgreSQL).',
         ],
         gallery: [
-          { src: '/work/focus-1.jpg', caption: 'Start page' },
-          { src: '/work/focus-2.jpg', caption: 'How it works' },
-          { src: '/work/focus-3.jpg', caption: 'Consent before the questions' },
+          { src: 'work/focus-1.jpg', caption: 'Start page' },
+          { src: 'work/focus-2.jpg', caption: 'How it works' },
+          { src: 'work/focus-3.jpg', caption: 'Consent before the questions' },
         ],
       },
       theme: {
@@ -214,7 +215,7 @@ export const content = {
     },
     {
       id: 'jarvis',
-      icon: '/icons/jarvis.png',
+      icon: 'icons/jarvis.png',
       name: 'JARVIS',
       blurb: 'A voice assistant that runs fully on a Mac. No cloud.',
       platform: 'macOS · React · Tauri · Python · MLX',
@@ -243,7 +244,7 @@ export const content = {
           'Asks before saving reminders or events. Mail is read-only.',
           'Audio is never saved.',
         ],
-        greeting: { src: '/work/jarvis-greet.m4a', text: "Hello. I'm JARVIS, your personal assistant." },
+        greeting: { src: 'work/jarvis-greet.m4a', text: "Hello. I'm JARVIS, your personal assistant." },
       },
       theme: {
         bg: '#04050a',
@@ -258,7 +259,7 @@ export const content = {
     },
     {
       id: 'mora',
-      icon: '/icons/mora.png',
+      icon: 'icons/mora.png',
       name: 'Mora',
       blurb: 'Track spending and savings. Works offline.',
       platform: 'Team project · React · Capacitor · SQLite',
@@ -266,7 +267,7 @@ export const content = {
       frame: 'phone',
       media: {
         kind: 'slides',
-        srcs: ['/work/mora-home.jpg', '/work/mora-cards.jpg', '/work/mora-chat.jpg', '/work/mora-history.jpg'],
+        srcs: ['work/mora-home.jpg', 'work/mora-cards.jpg', 'work/mora-chat.jpg', 'work/mora-history.jpg'],
         alt: 'Mora screens: home with balance and recurring payments, cards, chat with spending summary, history calendar',
       },
       colors: { bg: '#fbeed7', text: '#603d31', muted: '#7a5447' },
@@ -278,10 +279,10 @@ export const content = {
           'Built with a team of four.',
         ],
         gallery: [
-          { src: '/work/mora-home.jpg', caption: 'Balance and recurring payments' },
-          { src: '/work/mora-cards.jpg', caption: 'Cards and goals' },
-          { src: '/work/mora-chat.jpg', caption: 'Ask about your spending' },
-          { src: '/work/mora-history.jpg', caption: 'History by day' },
+          { src: 'work/mora-home.jpg', caption: 'Balance and recurring payments' },
+          { src: 'work/mora-cards.jpg', caption: 'Cards and goals' },
+          { src: 'work/mora-chat.jpg', caption: 'Ask about your spending' },
+          { src: 'work/mora-history.jpg', caption: 'History by day' },
         ],
       },
       theme: {
@@ -297,7 +298,7 @@ export const content = {
     },
     {
       id: 'inkling',
-      icon: '/icons/inkling.png',
+      icon: 'icons/inkling.png',
       name: 'Inkling',
       blurb: 'Save links from any app. It tags them for you.',
       platform: 'iPhone · React · Capacitor',
@@ -310,7 +311,7 @@ export const content = {
       wide: true,
       media: {
         kind: 'slides',
-        srcs: ['/work/inkling-vault.jpg', '/work/inkling-tags.jpg', '/work/inkling-share.jpg', '/work/inkling-sync.jpg'],
+        srcs: ['work/inkling-vault.jpg', 'work/inkling-tags.jpg', 'work/inkling-share.jpg', 'work/inkling-sync.jpg'],
         alt: 'Inkling screens: saved links grid, smart tag folders, share sheet, sync',
       },
       colors: { bg: '#fbd9cd', text: '#23242a', muted: '#5d5b5c' },
@@ -353,8 +354,8 @@ export const content = {
   links: [
     { label: 'GitHub', href: 'https://github.com/cyph35' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/klint-vincent-lloren-developergenji' },
-    { label: 'Resume', href: '/resume.pdf' },
-    { label: 'CV', href: '/cv.pdf' },
+    { label: 'Resume', href: 'resume.pdf' },
+    { label: 'CV', href: 'cv.pdf' },
   ] as Link[],
 
   footer: '© 2026 Klint Vincent Lloren',
