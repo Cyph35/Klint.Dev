@@ -102,7 +102,7 @@ export const content = {
         { label: 'Pairing', value: 'QR code and a six-digit match' },
         { label: 'Transfer', value: 'Device to device, encrypted' },
       ],
-      url: 'https://cyph35.github.io/tossi-site/',
+      url: 'https://tossi-henna.vercel.app/',
       device: 'iPhone, Mac and Android app',
       frame: 'phone',
       scene: 'tossi',
