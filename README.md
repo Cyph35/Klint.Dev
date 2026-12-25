@@ -17,7 +17,7 @@ npm run build   # production files in dist/
 
 All the text and links on the page come from **`src/content.ts`**. You don't need to touch any other file to change the wording.
 
-The page is a grid of tiles: intro (with a row of app icons), one tile per project, tools, achievements, education, side projects, contact. Clicking a tile opens a popup with everything about it; the popup text is each project's `details` (`about` paragraphs and a short `points` list), and the intro popup uses `about`.
+The page is a grid of tiles: intro (with a row of app icons), one tile per project, contact. Clicking a tile opens a popup with everything about it; the popup text is each project's `details` (`about` paragraphs and a short `points` list), and the intro popup uses `about`.
 
 **Add a project** (4 steps):
 
@@ -36,7 +36,7 @@ The page is a grid of tiles: intro (with a row of app icons), one tile per proje
 
 **Swap the photo:** put the new file in `public/img/` and change `photo.src` (e.g. `'/img/me.jpg'`). To hide the photo, delete the `photo` line.
 
-**Update the CV:** replace `public/cv.pdf` with the new file, keeping the same name.
+**Update the resume or CV:** replace `public/resume.pdf` or `public/cv.pdf` with the new file, keeping the same name.
 Note: the current `cv.pdf` includes a phone number, so anyone who downloads it can see that number.
 
 ## Also update `index.html`

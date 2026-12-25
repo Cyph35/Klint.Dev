@@ -63,23 +63,6 @@ export interface Project {
   theme?: Theme;
 }
 
-// Smaller projects: text only.
-export interface SideProject {
-  name: string;
-  blurb: string;
-  platform?: string;
-  status: Status;
-  details?: Details;
-  theme?: Theme;
-}
-
-// One slide of the achievements tile. Only put what matters to clients and recruiters here.
-export interface Achievement {
-  big: string; // the large text, e.g. '1st'
-  title: string;
-  detail: string;
-  year?: string;
-}
 
 export interface Link {
   label: string;
@@ -314,72 +297,6 @@ export const content = {
     },
   ] as Project[],
 
-  // Cycles one at a time on its tile.
-  achievements: [
-    { big: '1st', title: 'Runner-Up · HackForGov 5 CTF', detail: '12 teams · DICT XII', year: '2026' },
-    { big: '2nd', title: 'Runner-Up · Hack for Gov CTF', detail: 'DICT XII', year: '2025' },
-    { big: 'Map', title: 'Community Mapping System', detail: 'Fatima, Uhaw, General Santos City' },
-    { big: 'JITS', title: 'Finance & Transportation Officer', detail: 'Junior IT Society, MSU-GSC' },
-  ] as Achievement[],
-
-  education: {
-    short: 'BSIT', // the big text on the tile
-    degree: 'BS Information Technology',
-    school: 'Mindanao State University – General Santos',
-    years: '2024 – now',
-  },
-
-  // The tools tile. Add or remove names freely; each group is one row.
-  stackHeading: 'Full-stack, web to phone',
-  stack: [
-    { group: 'Web', items: ['React', 'Next.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'three.js'] },
-    { group: 'Mobile', items: ['Swift', 'SwiftUI', 'Kotlin', 'Capacitor'] },
-    { group: 'Backend & data', items: ['Node.js', 'Express', 'Supabase', 'PostgreSQL', 'SQLite', 'MongoDB'] },
-    { group: 'AI & security', items: ['Python', 'YOLO', 'Computer vision', 'CTF'] },
-  ],
-
-  // Smaller projects, text only. They share one tile.
-  sideProjects: [
-    {
-      name: 'Weekly Stars',
-      blurb: 'A daily word becomes a weekly constellation.',
-      platform: 'iPhone · Android',
-      status: 'in-progress',
-      details: {
-        about: ["Each day's word becomes a star. On day 7 the week's stars join into a constellation, with a quote and a letter."],
-        points: ['Works offline. Data stays on the phone.', 'Home-screen widgets.', 'Not on a real phone yet.'],
-      },
-      theme: {
-        bg: '#000000',
-        surface: 'rgb(255 255 255 / 0.06)',
-        text: '#ffffff',
-        muted: 'rgb(255 255 255 / 0.64)',
-        accent: '#ffffff',
-        onAccent: '#000000',
-        font: "'Geist Variable', sans-serif",
-        display: "'Instrument Serif', Georgia, serif",
-        radius: 24,
-      },
-    },
-    {
-      name: 'Study Planner',
-      blurb: 'A calm study tracker.',
-      platform: 'Web',
-      status: 'in-progress',
-      details: { about: ['A calm, ADHD-friendly study tracker.'], points: ['React, Vite and Tailwind.'] },
-      theme: {
-        bg: '#f7eee1',
-        surface: '#fdf8f1',
-        text: '#3b1f2b',
-        muted: '#6d4b58',
-        accent: '#9c3a50',
-        onAccent: '#ffffff',
-        font: "'Nunito Variable', sans-serif",
-        display: "'Fraunces Variable', Georgia, serif",
-        radius: 24,
-      },
-    },
-  ] as SideProject[],
 
   contactHeading: 'Have a project or an internship?',
   // What people can hire you for, shown beside the contact details.
@@ -389,6 +306,7 @@ export const content = {
   links: [
     { label: 'GitHub', href: 'https://github.com/cyph35' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/klint-vincent-lloren-developergenji' },
+    { label: 'Resume', href: '/resume.pdf' },
     { label: 'CV', href: '/cv.pdf' },
   ] as Link[],
 

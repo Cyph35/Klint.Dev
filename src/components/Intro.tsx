@@ -35,7 +35,7 @@ export function CopyEmail({ className = '', label = 'Copy email' }: { className?
 
 export function Intro({ i }: { i: number }) {
   const { name, role, headline, status, photo, links } = content;
-  const cv = links.find((l) => l.label === 'CV');
+  const docs = links.filter((l) => l.label === 'Resume' || l.label === 'CV');
   return (
     <Tile i={i} detail="about" className="intro flex flex-col justify-between gap-6 p-6 sm:p-8 lg:pr-[196px]">
       <div className="flex items-center gap-3">
@@ -58,11 +58,11 @@ export function Intro({ i }: { i: number }) {
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="flex gap-2">
             <CopyEmail className="btn btn-solid" />
-            {cv && (
-              <a href={cv.href} target="_blank" rel="noopener noreferrer" className="btn btn-soft">
-                {cv.label}
+            {docs.map((d) => (
+              <a key={d.href} href={d.href} target="_blank" rel="noopener noreferrer" className="btn btn-soft">
+                {d.label}
               </a>
-            )}
+            ))}
           </div>
           <p className="flex items-center gap-2 text-muted">
             <span aria-hidden="true" className="pulse size-2 rounded-full bg-live" />

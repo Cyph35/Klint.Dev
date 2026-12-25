@@ -13,7 +13,6 @@ test('project ids are unique', () => {
 });
 
 test('project statuses are valid', () => {
-  for (const p of content.sideProjects) assert.ok(p.status in statusLabel, p.name);
   for (const p of content.projects) assert.ok(p.status in statusLabel, `${p.id}: ${p.status}`);
 });
 
@@ -29,8 +28,6 @@ test('email looks like an email', () => {
 test('names are not empty', () => {
   assert.ok(content.name.trim());
   for (const p of content.projects) assert.ok(p.name.trim(), p.id);
-  for (const a of content.achievements) assert.ok(a.big.trim() && a.title.trim());
-  for (const p of content.sideProjects) assert.ok(p.name.trim());
   for (const l of content.links) assert.ok(l.label.trim());
 });
 

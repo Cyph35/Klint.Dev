@@ -63,14 +63,10 @@
     overflow: hidden;
     border-radius: 28px;
     background: var(--color-tile);
-    /* Short, capped stagger: tiles late in the page order (achievements sits high on the grid) no longer wait. */
+    /* Short, capped stagger, so tiles late in the page order do not wait. */
     animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: calc(min(var(--i, 0), 3) * 40ms);
   }
-  /* Inverted tile: swaps ink and tile colours. */
-  /* Accent tile: a light tint of the accent colour. */
-  .tile-accent { background: var(--color-accent-tint); }
-  .tile-ink { background: var(--color-ink); color: var(--color-tile); --color-muted: color-mix(in srgb, var(--color-tile) 65%, var(--color-ink)); }
   .intro { min-height: 440px; }
   .project-tall, .project-feature { min-height: 600px; }
   .project-wide { min-height: 480px; }
@@ -78,12 +74,10 @@
 
   @media (min-width: 640px) {
     .bento { grid-template-columns: repeat(2, 1fr); }
-    .intro, .contact, .project-wide, .stack, .project-feature { grid-column: span 2; }
-    /* Pairs so two columns leave no holes: JARVIS beside Mora, achievements beside education
-       (dense lets education move up next to it), side projects full width. */
+    .intro, .contact, .project-wide, .project-feature { grid-column: span 2; }
+    /* Pairs so two columns leave no holes: JARVIS beside Mora. */
     .bento { grid-auto-flow: dense; }
     .area-jarvis { grid-column: span 1; }
-    .side { grid-column: span 2; }
     /* Featured project: text on the left, phone on the right. */
     .project-feature { min-height: 480px; }
     .project-feature .project-text { display: flex; flex-direction: column; width: 52%; }
@@ -103,13 +97,11 @@
       grid-template-areas:
         "intro   intro   tossi   tossi"
         "intro   intro   tossi   tossi"
-        "ach     ach     tossi   tossi"
-        "cots    cots    cots    jarvis"
-        "cots    cots    cots    jarvis"
-        "mora    inkling inkling jarvis"
-        "mora    inkling inkling edu"
-        "mora    tools   tools   tools"
-        "side    contact contact contact";
+        "cots    cots    cots    mora"
+        "cots    cots    cots    mora"
+        "jarvis  jarvis  inkling inkling"
+        "jarvis  jarvis  inkling inkling"
+        "contact contact contact contact";
     }
     .tile { min-height: 0; }
     .intro { grid-area: intro; }
@@ -118,20 +110,8 @@
     .area-jarvis { grid-area: jarvis; }
     .area-mora { grid-area: mora; }
     .area-inkling { grid-area: inkling; }
-    .achievements { grid-area: ach; }
-    .education { grid-area: edu; }
-    .stack { grid-area: tools; }
-    .stack > h2 { width: 22%; flex-shrink: 0; }
-    .side { grid-area: side; }
-    /* Achievements strip: the cycling one on the left, the full list on the right. */
-    .achievements { display: flex; gap: 24px; }
-    .ach-list { display: grid; align-content: center; gap: 8px; flex: 1; padding-left: 24px; border-left: 1px solid color-mix(in srgb, currentColor 12%, transparent); font-size: 14px; line-height: 20px; }
-    .ach-list li { color: var(--color-muted); transition: color 400ms ease-out, box-shadow 400ms ease-out; }
-    .ach-list li { padding-left: 10px; box-shadow: inset 2px 0 transparent; }
-    .ach-list li.on { color: var(--color-ink); box-shadow: inset 2px 0 var(--color-accent); }
-    .ach-list li span { color: var(--color-accent); }
     .contact { grid-area: contact; }
-    /* JARVIS is tall and narrow here: bars share the width. */
+    /* Bars share the JARVIS tile width. */
     .area-jarvis .wave { gap: 3px; }
     .area-jarvis .wave span { flex: 1; width: auto; max-width: 7px; }
   }
@@ -186,33 +166,8 @@
 
   .tile-stats { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
   .feature-actions { padding-top: 20px; }
-  /* Achievements: one segment per item; the showing one fills while it is on screen. */
-  .ach-bar { position: absolute; top: 0; left: 0; right: 0; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
-  .ach-bar span { height: 3px; border-radius: 9px; background: color-mix(in srgb, currentColor 14%, transparent); overflow: hidden; }
-  .ach-bar .done { background: var(--color-accent); }
-  .ach-bar .run { background: linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / 0 100% no-repeat, color-mix(in srgb, currentColor 14%, transparent); animation: fill 3.5s linear forwards; }
-  @keyframes fill { to { background-size: 100% 100%, auto; } }
   .voice-top { margin-bottom: auto; }
   .voice-top .tile-stats { padding: 0; }
-  /* Small laptops: the JARVIS column is narrow, so its stats stack, label beside value. */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .area-jarvis .tile-stats { grid-template-columns: 1fr; gap: 6px; }
-    .area-jarvis .tile-stats > div { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: baseline; }
-  }
-  @media (max-width: 1023px) { .ach-list { display: none; } }
-  .stack-list { display: grid; align-content: start; }
-  .stack-row {
-    display: grid;
-    gap: 4px;
-    padding: 12px 0;
-    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-    font-size: 16px;
-    line-height: 24px;
-  }
-  .stack-row:first-child { border-top: 0; padding-top: 0; }
-  @media (min-width: 640px) { .stack-row { grid-template-columns: 124px 1fr; align-items: baseline; gap: 12px; } }
-  .stack-item { transition: color 200ms ease-out; }
-  .stack-item:hover { color: var(--color-accent); }
   .feature-steps { gap: 10px; font-size: 14px; line-height: 20px; }
   .feature-num {
     display: grid;
@@ -244,12 +199,9 @@
     z-index: 1;
     border-radius: 23px;
   }
-  /* Inside the shared side-projects tile, each name covers only its own row. */
-  .side-item { position: relative; }
-  .side-open::after { inset: -6px; border-radius: 12px; }
 
   /* Focus ring follows the tile's text colour, so it shows on black and cream tiles. */
-  .project :focus-visible, .tile-ink :focus-visible { outline-color: currentColor; }
+  .project :focus-visible { outline-color: currentColor; }
   .stretch:focus-visible::after {
     outline: 2px solid currentColor;
     outline-offset: -5px;
@@ -294,8 +246,6 @@
     .tile { transition: translate 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 450ms cubic-bezier(0.16, 1, 0.3, 1); }
     .tile:hover { translate: 0 -4px; box-shadow: 0 22px 44px -26px rgb(0 0 0 / 0.4); }
     .tile:hover .phone { transform: translate(-50%, -12px) rotate(-1.5deg); }
-    .side-item { transition: translate 400ms cubic-bezier(0.16, 1, 0.3, 1); }
-    .side-item:hover { translate: 4px 0; }
     .tile:hover .browser { transform: translateY(-10px); }
     .shift { transition: translate 500ms cubic-bezier(0.16, 1, 0.3, 1); }
     .tile:hover .shift { translate: 6px 0; }

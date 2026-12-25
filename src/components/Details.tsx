@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { content, statusLabel, type Details, type Project, type Status, type Theme } from '../content';
-import { StackList } from './Bits';
 import { CloseButton, setPicturesFor } from './Dialog';
 import { CopyEmail } from './Intro';
 import { Wave } from './Tile';
@@ -17,17 +16,8 @@ export function DetailBody({ id, close }: { id: string; close: () => void }) {
   const project = content.projects.find((p) => p.id === id);
   if (project) return <ProjectDetail p={project} close={close} />;
 
-  const side = content.sideProjects.find((p) => p.name === id);
-  if (side)
-    return (
-      <Panel title={side.name} close={close} theme={side.theme} app={side.name}>
-        <Lead text={side.blurb} />
-        <Body d={side.details} facts={<Facts status={side.status} platform={side.platform} />} />
-      </Panel>
-    );
-
   if (id === 'about') {
-    const { name, role, photo, about, status, education, languages, links } = content;
+    const { name, role, photo, about, status, languages, links } = content;
     return (
       <Panel title={name} close={close}>
         <div className="flex items-center gap-4">
@@ -46,9 +36,6 @@ export function DetailBody({ id, close }: { id: string; close: () => void }) {
           ))}
         </div>
         <dl className="mt-6 grid gap-3 sm:grid-cols-2">
-          <Fact label="Studying">
-            {education.degree}, {education.school}, {education.years}
-          </Fact>
           <Fact label="Speaks">{languages}</Fact>
         </dl>
         <div className="mt-6 flex flex-wrap gap-2">
@@ -63,52 +50,6 @@ export function DetailBody({ id, close }: { id: string; close: () => void }) {
       </Panel>
     );
   }
-
-  if (id === 'achievements')
-    return (
-      <Panel title="Achievements" close={close}>
-        <ul className="grid gap-3">
-          {content.achievements.map((a) => (
-            <li key={a.title} className="flex items-center gap-5 rounded-(--t-r) bg-(--t-surface) p-4">
-              <span className="w-20 shrink-0 text-[36px] leading-none font-semibold tracking-[-0.05em] text-accent">{a.big}</span>
-              <span>
-                <span className="block font-semibold text-pretty">{a.title}</span>
-                <span className="block text-(--t-muted) text-pretty">
-                  {a.detail}
-                  {a.year ? ` · ${a.year}` : ''}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </Panel>
-    );
-
-  if (id === 'education') {
-    const { short, degree, school, years } = content.education;
-    const capstone = content.projects.find((p) => p.id === 'cots');
-    return (
-      <Panel title={degree} close={close}>
-        <p className="text-[64px] leading-[0.9] font-semibold tracking-[-0.05em]">{short}</p>
-        <p className="mt-4 text-[17px]">{school}</p>
-        <p className="text-(--t-muted) tabular-nums">{years}</p>
-        {capstone && (
-          <dl className="mt-6 grid gap-3">
-            <Fact label="Capstone">
-              {capstone.name}: {capstone.blurb}
-            </Fact>
-          </dl>
-        )}
-      </Panel>
-    );
-  }
-
-  if (id === 'stack')
-    return (
-      <Panel title={content.stackHeading} close={close} dark>
-        <StackList />
-      </Panel>
-    );
 
   return null;
 }

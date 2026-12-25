@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { content } from './content';
-import { AchievementsTile, ContactTile, EducationTile, StackTile } from './components/Bits';
+import { ContactTile } from './components/Bits';
 import { DetailBody } from './components/Details';
 import { DetailsProvider } from './components/Dialog';
 import { Intro } from './components/Intro';
-import { ProjectTile, SideProjectsTile } from './components/Work';
+import { ProjectTile } from './components/Work';
 
 // Tile order matters: on wide screens the grid packs tiles into the first gap that fits.
 // Order = importance (phones and screen readers follow it). Wide screens use the map in index.css (.bento).
 // Clicking a tile opens its popup (components/Details.tsx).
 export default function App() {
-  const { projects, sideProjects, footer } = content;
+  const { projects, footer } = content;
   const online = useOnline();
   let i = 0;
   return (
@@ -27,10 +27,6 @@ export default function App() {
         {projects.map((p) => (
           <ProjectTile key={p.id} p={p} i={i++} />
         ))}
-        <AchievementsTile i={i++} />
-        <StackTile i={i++} />
-        <EducationTile i={i++} />
-        <SideProjectsTile list={sideProjects} i={i++} />
         <ContactTile i={i++} />
       </main>
       <footer className="px-3 pt-6 pb-4 text-[13px] text-muted">{footer}</footer>

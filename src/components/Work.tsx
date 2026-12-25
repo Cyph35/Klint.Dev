@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { Project, SideProject } from '../content';
+import type { Project } from '../content';
 import { OpenButton, useOpenDetail } from './Dialog';
 import { AutoVideo, PauseButton, Prompts, Slides, Tile, usePlayback } from './Tile';
 
@@ -112,28 +112,6 @@ function TileList({ p }: { p: Project }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-// Smaller projects together in one tile. Each name opens its own popup.
-export function SideProjectsTile({ list, i }: { list: SideProject[]; i: number }) {
-  return (
-    <Tile i={i} className="small side flex flex-col gap-3 p-6">
-      <h2 className="text-[13px] text-muted">Also building</h2>
-      <ul className="grid gap-3">
-        {list.map((p) => (
-          <li key={p.name} data-detail={p.name} className="side-item">
-            <p className="flex items-center justify-between gap-3">
-              <OpenButton id={p.name} label={`${p.name}: open details`} className="side-open font-semibold tracking-[-0.01em]">
-                {p.name}
-                <PlusIcon />
-              </OpenButton>
-            </p>
-            <p className="text-[14px] leading-5 text-muted text-pretty">{p.blurb}</p>
-          </li>
-        ))}
-      </ul>
-    </Tile>
   );
 }
 
