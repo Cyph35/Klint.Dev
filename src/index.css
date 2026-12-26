@@ -499,19 +499,6 @@
   .greet-wave span { background: var(--t-accent); }
 
   /* Each app's signature, kept small. */
-  .detail-panel[data-app="tossi"]::after { /* Tossi's edge light: the pastel spectrum, at the right edge */
-    content: "";
-    position: absolute;
-    top: 10%;
-    right: -60px;
-    width: 120px;
-    height: 80%;
-    border-radius: 999px;
-    background: linear-gradient(#ffe680, #ffa680, #ff809f, #d580ff, #8099ff, #80eeff, #80ffbf);
-    filter: blur(40px);
-    opacity: 0.45;
-    pointer-events: none;
-  }
   .detail-panel[data-app="jarvis"] { border-radius: 0; box-shadow: inset 0 0 0 1px rgb(140 230 255 / 0.55); }
   .detail-panel[data-app="jarvis"] .detail-card { box-shadow: inset 0 0 0 1px rgb(140 230 255 / 0.25); }
   .detail-panel[data-app="jarvis"] .detail-title { font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.04em; font-weight: 600; }
