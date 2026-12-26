@@ -59,7 +59,7 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const gallery = p.details?.gallery;
   const phone = p.frame === 'phone';
   return (
-    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id}>
+    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? (gallery?.length ?? (m.kind === 'slides' ? m.srcs.length : 0)) : 0}>
       <Lead text={p.blurb} />
 
       {p.details?.greeting && <Greeting {...p.details.greeting} />}
@@ -203,6 +203,7 @@ function Panel({
   theme,
   app,
   dark,
+  wide,
   children,
 }: {
   title: string;
@@ -210,6 +211,7 @@ function Panel({
   theme?: Theme;
   app?: string;
   dark?: boolean;
+  wide?: number; // phone screens in the gallery row; widens the popup to fit them
   children: ReactNode;
 }) {
   const vars = theme
@@ -226,7 +228,7 @@ function Panel({
       } as CSSProperties)
     : undefined;
   return (
-    <div className={`detail-panel ${dark ? 'detail-dark' : ''}`} data-app={app} style={vars}>
+    <div className={`detail-panel ${dark ? 'detail-dark' : ''}`} data-app={app} data-wide={wide || undefined} style={wide ? { ...vars, '--cols': wide } as CSSProperties : vars}>
       <div className="flex items-start justify-between gap-3">
         <h2 id="detail-title" className="detail-title">
           {title}
