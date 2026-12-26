@@ -488,7 +488,7 @@
   video.detail-phone { width: 260px; }
   /* Browser galleries: first screen large, the next two stacked beside it, so the popup stays about one screen tall. */
   .detail-shots { display: grid; gap: 16px; }
-  @media (min-width: 640px) { .detail-shots { grid-template-columns: 2fr 1fr; align-items: start; } .detail-shots > li:first-child { grid-row: span 2; } }
+  @media (min-width: 640px) { .detail-shots { grid-template-columns: 2fr 1fr; align-items: start; } .detail-shots > li:first-child { grid-row: span 2; } .detail-shots > li:only-child { grid-column: 1 / -1; } }
   .detail-wide { width: 100%; border-radius: var(--t-r); box-shadow: 0 0 0 1px color-mix(in srgb, var(--t-text) 12%, transparent); }
   .greet-wave { height: 56px; }
   .greet-wave span { background: var(--t-accent); }

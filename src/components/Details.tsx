@@ -60,7 +60,7 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const phone = p.frame === 'phone';
   const shots = gallery?.length ?? (m.kind === 'slides' ? m.srcs.length : 0);
   return (
-    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? shots : shots ? 6 : 0}>
+    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? shots : shots > 1 ? 6 : 0}>
       <Lead text={p.blurb} />
 
       {p.details?.greeting && <Greeting {...p.details.greeting} />}
