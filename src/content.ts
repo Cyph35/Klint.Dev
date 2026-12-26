@@ -125,10 +125,7 @@ export const content = {
           'Not in an app store yet.',
         ],
         gallery: [
-          { src: 'work/tossi-step-pick.jpg', caption: 'Pick photos' },
-          { src: 'work/tossi-step-hold.jpg', caption: 'Hold toward the other device' },
-          { src: 'work/tossi-step-flick.jpg', caption: 'Flick to send' },
-          { src: 'work/tossi-step-sending.jpg', caption: 'Sending to the MacBook' },
+          { src: 'work/tossi-step-hold.jpg', caption: 'Flick to send' },
           { src: 'work/tossi-step-groups.jpg', caption: 'Send to a group' },
           { src: 'work/tossi-step-pair.jpg', caption: 'Pair with a six-digit code' },
         ],

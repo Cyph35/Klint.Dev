@@ -58,15 +58,16 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const m = p.media;
   const gallery = p.details?.gallery;
   const phone = p.frame === 'phone';
+  const shots = gallery?.length ?? (m.kind === 'slides' ? m.srcs.length : 0);
   return (
-    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? (gallery?.length ?? (m.kind === 'slides' ? m.srcs.length : 0)) : 0}>
+    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? shots : shots ? 6 : 0}>
       <Lead text={p.blurb} />
 
       {p.details?.greeting && <Greeting {...p.details.greeting} />}
 
       <div className="mt-6">
         {gallery || m.kind === 'slides' ? (
-          <ul className={phone ? 'detail-strip' : 'grid gap-4'}>
+          <ul className={phone ? 'detail-strip' : 'detail-shots'}>
             {(gallery ?? (m.kind === 'slides' ? m.srcs.map((src) => ({ src, caption: '' })) : [])).map((g, k) => (
               <li key={g.src}>
                 <figure>
@@ -211,7 +212,7 @@ function Panel({
   theme?: Theme;
   app?: string;
   dark?: boolean;
-  wide?: number; // phone screens in the gallery row; widens the popup to fit them
+  wide?: number; // screens in the gallery; widens the popup to fit them (browser galleries pass 6 for the full width)
   children: ReactNode;
 }) {
   const vars = theme
