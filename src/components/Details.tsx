@@ -59,7 +59,7 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const gallery = p.details?.gallery;
   const phone = p.frame === 'phone';
   return (
-    <Panel title={p.name} close={close} theme={p.theme} app={p.id}>
+    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id}>
       <Lead text={p.blurb} />
 
       {p.details?.greeting && <Greeting {...p.details.greeting} />}

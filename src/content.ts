@@ -45,6 +45,7 @@ export interface Theme {
 export interface Project {
   id: string; // short unique name, lowercase, no spaces
   name: string;
+  title?: string; // popup heading, when it should differ from the name
   blurb: string; // one short line about what it does
   platform?: string; // optional: where it runs or what it is built with
   status: Status;
@@ -146,6 +147,7 @@ export const content = {
     {
       id: 'cots',
       name: 'COTS Watch',
+      title: 'Capstone research',
       blurb: 'Finds reef-eating starfish in video and maps where they are.',
       platform: 'Capstone · with DENR XII · Python · YOLO · React',
       status: 'in-progress',
