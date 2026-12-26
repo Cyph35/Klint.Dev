@@ -60,11 +60,12 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const phone = p.frame === 'phone';
   const shots = gallery?.length ?? (m.kind === 'slides' ? m.srcs.length : 0);
   const split = !phone && shots === 1; // one wide screen: put the text beside it so the popup stays landscape
+  const greet = p.details?.greeting && <Greeting {...p.details.greeting} />;
   return (
     <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? shots : shots ? 6 : 0}>
       <Lead text={p.blurb} />
 
-      {p.details?.greeting && <Greeting {...p.details.greeting} />}
+      {!split && greet}
 
       <div className={split ? 'detail-split' : undefined}>
       <div className="mt-6">
@@ -78,7 +79,7 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
                     alt={g.caption || (m.kind === 'slides' ? `${m.alt} (${k + 1})` : '')}
                     className={phone ? 'detail-phone' : 'detail-wide'}
                   />
-                  {g.caption && <figcaption className="mt-2 max-w-[220px] text-[13px] leading-[18px] text-(--t-muted) text-pretty">{g.caption}</figcaption>}
+                  {phone && g.caption && <figcaption className="mt-2 max-w-[220px] text-[13px] leading-[18px] text-(--t-muted) text-pretty">{g.caption}</figcaption>}
                 </figure>
               </li>
             ))}
@@ -97,7 +98,10 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
         )}
       </div>
 
-      <Body d={p.details} facts={<Facts status={p.status} platform={p.platform} url={p.url} name={p.name} />} />
+      <div>
+        {split && greet}
+        <Body d={p.details} facts={<Facts status={p.status} platform={p.platform} url={p.url} name={p.name} />} />
+      </div>
       </div>
     </Panel>
   );
