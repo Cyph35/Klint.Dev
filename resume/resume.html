@@ -1,126 +1,95 @@
-<!DOCTYPE html>
-<!-- Source of public/resume.pdf. Edit the text here, then run: node resume/build.mjs -->
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <title>Klint Vincent Lloren, Resume</title>
+<!-- One page, one column, real text: recruiters skim in seconds and hiring software reads it as plain text.
+     Rebuild the PDF after editing: node resume/build.mjs -->
 <style>
-  @page { size: A4; margin: 10mm 15mm; }
+  @page { size: A4; margin: 14mm 16mm; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 9.4pt; line-height: 1.34; color: #1d1d1b; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 9px; border-bottom: 1.2px solid #1d1d1b; }
-  h1 { font-size: 21pt; line-height: 1.05; letter-spacing: -0.02em; }
-  .role { margin-top: 3px; font-size: 10.5pt; color: #444; }
-  .contact { text-align: right; font-size: 9pt; color: #333; }
-  .contact a { color: inherit; text-decoration: none; }
-  .summary { margin-top: 10px; }
-  h2 { margin-top: 11px; margin-bottom: 4px; font-size: 8.6pt; letter-spacing: 0.08em; text-transform: uppercase; color: #8a3b1c; }
-  .item { margin-bottom: 6px; break-inside: avoid; }
-  .line { display: flex; justify-content: space-between; gap: 12px; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #1d1d1b; }
+  a { color: inherit; text-decoration: none; }
+  h1 { font-size: 26pt; line-height: 1; letter-spacing: -0.025em; }
+  .role { margin-top: 6px; font-size: 12pt; }
+  .contact { margin-top: 10px; color: #555; }
+  h2 { margin: 30px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #d9d6d0; font-size: 11pt; color: #8a3b1c; }
+  .item { margin-bottom: 13px; break-inside: avoid; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
   .name { font-weight: 700; }
-  .meta { color: #555; white-space: nowrap; }
-  .stack { color: #555; }
-  ul { margin-top: 2px; padding-left: 13px; }
-  li { margin-bottom: 1px; }
-  .skills { display: grid; grid-template-columns: 108px 1fr; gap: 2px 10px; }
-  .skills dt { color: #555; }
+  .meta { color: #666; }
+  .right { color: #666; white-space: nowrap; }
+  .skills { display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; }
+  .skills dt { color: #666; }
 </style>
 </head>
 <body>
 <header>
-  <div>
-    <h1>Klint Vincent Lloren</h1>
-    <p class="role">Full-stack developer · Apps and websites</p>
-  </div>
-  <div class="contact">
-    Polomolok, South Cotabato, Philippines<br />
-    <a href="mailto:llorenklintvincent@gmail.com">llorenklintvincent@gmail.com</a><br />
+  <h1>Klint Vincent Lloren</h1>
+  <p class="role">Full-stack developer who builds with AI coding agents. IT student at Mindanao State University – General Santos. Open to freelance work and internships.</p>
+  <p class="contact">
+    <a href="mailto:llorenklintvincent@gmail.com">llorenklintvincent@gmail.com</a> ·
+    <a href="https://cyph35.github.io/Klint.Dev/">cyph35.github.io/Klint.Dev</a><br />
+    Polomolok, South Cotabato, Philippines ·
     <a href="https://github.com/cyph35">github.com/cyph35</a> ·
     <a href="https://www.linkedin.com/in/klint-vincent-lloren-developergenji">LinkedIn</a>
-  </div>
+  </p>
 </header>
-
-<p class="summary">IT student at Mindanao State University – General Santos. I take ideas from first sketch to a working app people can use. Open to freelance work and internships.</p>
 
 <h2>Projects</h2>
 
 <div class="item">
-  <div class="line"><span class="name">Tossi</span><span class="meta">iPhone · Mac · Android</span></div>
-  <ul>
-    <li>Flick a photo off the screen and it lands on a nearby device. Files go device to device, encrypted, with no account and no server.</li>
-    <li>Pairing with a QR code and a six-digit match; sends to groups of devices.</li>
-  </ul>
+  <div class="line"><span><span class="name">Tossi</span> <span class="meta">· iPhone, Mac, Android</span></span><span class="right">Swift · Kotlin</span></div>
+  <p>Flick a photo off the screen to send it to a nearby device. Encrypted, with no account and no server.</p>
 </div>
 
 <div class="item">
-  <div class="line"><span class="name">COTS Watch</span><span class="meta">Capstone team project</span></div>
-  <ul>
-    <li>Built with the Sarangani Bay Protected Seascape office (DENR XII). Finds coral-eating crown-of-thorns starfish in towed-camera reef video and counts each one once.</li>
-    <li>YOLO26 detection with tracking; maps each count to a 100 m² section by GPS and rates each site.</li>
-  </ul>
-  <p class="stack">Python · YOLO · React</p>
+  <div class="line"><span><span class="name">COTS Watch</span> <span class="meta">· Capstone team project with DENR XII</span></span><span class="right">Python · YOLO · React</span></div>
+  <p>Finds crown-of-thorns starfish in reef video, counts each one once and maps the counts by GPS.</p>
 </div>
 
 <div class="item">
-  <div class="line"><span class="name">FOCUS</span><span class="meta">Web · built for a STEM research study</span></div>
-  <ul>
-    <li>A questionnaire senior high students answer after exams. It scores physical and mental fatigue and gives simple recovery tips.</li>
-    <li>Each adviser signs in and sees only their own strand's responses.</li>
-  </ul>
-  <p class="stack">React · TypeScript · Express · Supabase (PostgreSQL)</p>
+  <div class="line"><span><span class="name">FOCUS</span> <span class="meta">· Web, for a STEM research study</span></span><span class="right">React · Express · Supabase</span></div>
+  <p>Fatigue questionnaire for senior high students, with recovery tips. Each adviser sees only their own strand.</p>
 </div>
 
 <div class="item">
-  <div class="line"><span class="name">JARVIS</span><span class="meta">macOS</span></div>
-  <ul>
-    <li>A voice assistant that runs fully on a Mac, built on the open-source OpenJarvis framework. No cloud model.</li>
-    <li>Qwen3.5 4B on Apple MLX, Whisper to listen, Qwen3-TTS to speak. Asks before saving reminders; mail is read-only. 306 tests passing.</li>
-  </ul>
-  <p class="stack">React · Tauri · Python · MLX</p>
+  <div class="line"><span><span class="name">JARVIS</span> <span class="meta">· macOS</span></span><span class="right">React · Tauri · Python · MLX</span></div>
+  <p>Voice assistant that runs fully on a Mac, built on OpenJarvis. No cloud model; 306 tests passing.</p>
 </div>
 
 <div class="item">
-  <div class="line"><span class="name">Mora</span><span class="meta">Mobile · team of four</span></div>
-  <ul><li>A finance tracker for spending, cards and savings goals that works with no connection. Log spending by chatting.</li></ul>
-  <p class="stack">React · Capacitor · SQLite</p>
+  <div class="line"><span><span class="name">Mora</span> <span class="meta">· Mobile, team of four</span></span><span class="right">React · Capacitor · SQLite</span></div>
+  <p>Finance tracker that works with no connection. Log spending by chatting.</p>
 </div>
 
 <div class="item">
-  <div class="line"><span class="name">Inkling</span><span class="meta">iPhone</span></div>
-  <ul><li>Saves links from YouTube, Instagram, X, TikTok, Reddit and GitHub, pulls thumbnails and suggests tags. Syncs across devices with a vault code.</li></ul>
-  <p class="stack">React · Capacitor</p>
-</div>
-
-<div class="item">
-  <div class="line"><span class="name">Earlier work</span></div>
-  <ul>
-    <li>Automatic Face Detection with Facial and Emotion Recognition</li>
-    <li>Community Mapping System for Fatima, Uhaw, General Santos City</li>
-    <li>Automatic Trash Can Detector</li>
-  </ul>
+  <div class="line"><span><span class="name">Inkling</span> <span class="meta">· iPhone</span></span><span class="right">React · Capacitor</span></div>
+  <p>Saves links from social apps with thumbnails and suggested tags. Syncs across devices with a vault code.</p>
 </div>
 
 <h2>Awards</h2>
-<div class="item">
-  <div class="line"><span>1st Runner-Up, HackForGov 5 Capture the Flag, DICT XII (12 teams)</span><span class="meta">2026</span></div>
-  <div class="line"><span>2nd Runner-Up, Hack for Gov Capture the Flag, Region XII</span><span class="meta">Nov 2025</span></div>
-  <div class="line"><span>Best Project Award, Automatic Face Detection with Emotion Recognition, DICT</span></div>
-</div>
+
+<div class="item"><div class="line"><span>1st Runner-Up, HackForGov 5 Capture the Flag, DICT XII</span><span class="right">2026</span></div></div>
+<div class="item"><div class="line"><span>2nd Runner-Up, Hack for Gov Capture the Flag, Region XII</span><span class="right">Nov 2025</span></div></div>
+<div class="item"><div class="line"><span>Best Project Award, Face Detection with Emotion Recognition, DICT</span></div></div>
 
 <h2>Education</h2>
+
 <div class="item">
-  <div class="line"><span class="name">BS Information Technology, Mindanao State University – General Santos</span><span class="meta">Aug 2024 – present</span></div>
-  <p>Finance and Transportation Officer, Junior IT Society</p>
+  <div class="line"><span class="name">BS Information Technology, Mindanao State University – General Santos</span><span class="right">Aug 2024 – present</span></div>
+  <p class="meta">Finance and Transportation Officer, Junior IT Society</p>
 </div>
 
 <h2>Skills</h2>
+
 <dl class="skills">
-  <dt>Services</dt><dd>Websites and web apps · Apps for iPhone, Android, Mac and Windows · Dashboards and admin tools · AI features: vision, voice and chat · Backends, APIs and databases</dd>
-  <dt>Web</dt><dd>React, Next.js, TypeScript, JavaScript, Vite, Tailwind CSS, three.js</dd>
-  <dt>Apps</dt><dd>Swift, SwiftUI, Kotlin, Capacitor, Tauri</dd>
-  <dt>Backend and data</dt><dd>Node.js, Express, Supabase, PostgreSQL, SQLite, MongoDB</dd>
-  <dt>AI and security</dt><dd>Python, YOLO, computer vision, MLX, Whisper, capture-the-flag security</dd>
-  <dt>Also</dt><dd>Java, C++ · Speaks English, Tagalog, Cebuano</dd>
+  <dt>AI tools</dt><dd>Claude Code, Codex: agents, skills, MCP servers, hooks</dd>
+  <dt>AI in apps</dt><dd>YOLO computer vision, local LLMs on MLX, Whisper, text-to-speech</dd>
+  <dt>Languages</dt><dd>TypeScript, JavaScript, Python, Swift, Kotlin, Java, C++</dd>
+  <dt>Frameworks</dt><dd>React, Next.js, Node.js, Express, SwiftUI, Capacitor, Tauri, Tailwind CSS</dd>
+  <dt>Data</dt><dd>PostgreSQL, Supabase, SQLite, MongoDB</dd>
+  <dt>Speaks</dt><dd>English, Tagalog, Cebuano</dd>
 </dl>
 </body>
 </html>
