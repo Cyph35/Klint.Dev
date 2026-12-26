@@ -59,12 +59,14 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
   const gallery = p.details?.gallery;
   const phone = p.frame === 'phone';
   const shots = gallery?.length ?? (m.kind === 'slides' ? m.srcs.length : 0);
+  const split = !phone && shots === 1; // one wide screen: put the text beside it so the popup stays landscape
   return (
-    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? shots : shots > 1 ? 6 : 0}>
+    <Panel title={p.title ?? p.name} close={close} theme={p.theme} app={p.id} wide={phone ? shots : shots ? 6 : 0}>
       <Lead text={p.blurb} />
 
       {p.details?.greeting && <Greeting {...p.details.greeting} />}
 
+      <div className={split ? 'detail-split' : undefined}>
       <div className="mt-6">
         {gallery || m.kind === 'slides' ? (
           <ul className={phone ? 'detail-strip' : 'detail-shots'}>
@@ -96,6 +98,7 @@ function ProjectDetail({ p, close }: { p: Project; close: () => void }) {
       </div>
 
       <Body d={p.details} facts={<Facts status={p.status} platform={p.platform} url={p.url} name={p.name} />} />
+      </div>
     </Panel>
   );
 }
@@ -137,7 +140,7 @@ function Lead({ text }: { text: string }) {
 
 function Body({ d, facts }: { d?: Details; facts: ReactNode }) {
   return (
-    <div className="mt-8 grid gap-6 md:grid-cols-[1fr_240px]">
+    <div className="detail-body mt-8 grid gap-6 md:grid-cols-[1fr_240px]">
       <div className="max-w-[60ch]">
         {d?.about.map((t) => (
           <p key={t} className="mb-4 text-[16px] leading-[26px] text-pretty">

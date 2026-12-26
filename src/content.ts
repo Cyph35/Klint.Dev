@@ -125,10 +125,10 @@ export const content = {
           'Not in an app store yet.',
         ],
         gallery: [
-          { src: 'work/tossi-step-pair.jpg', caption: 'Pair once with a six-digit code' },
-          { src: 'work/tossi-step-hold.jpg', caption: 'Flick a photo toward the other device' },
-          { src: 'work/tossi-step-incoming.jpg', caption: 'The other phone asks to accept' },
+          { src: 'work/tossi-step-flick.jpg', caption: 'Flick to send' },
+          { src: 'work/tossi-step-groups.jpg', caption: 'Send to a group' },
           { src: 'work/tossi-step-saved.jpg', caption: 'Saved to Photos' },
+          { src: 'work/tossi-step-scanconfirm.jpg', caption: 'Pair by scanning a code' },
         ],
       },
       theme: {
