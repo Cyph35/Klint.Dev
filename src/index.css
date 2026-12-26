@@ -471,9 +471,10 @@
   .detail-close:hover { background: color-mix(in srgb, currentColor 18%, transparent); }
   /* Phone screenshots wrap in a grid: every screen visible without sideways scrolling. */
   /* Phone galleries: the popup widens into a landscape panel (the tile-to-popup morph stretches into it)
-     and every screen sits in one row. Phones wrap to three per row on small screens. */
+     and every screen sits in one row. Small screens show them two by two. */
   .detail-panel[data-wide] { max-width: min(1120px, calc(var(--cols) * 226px + 56px)); } /* sized so every popup fits a laptop screen */
-  .detail-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; }
+  .detail-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; } /* phones: 2 by 2 */
+  @media (max-width: 639px) { .greet-wave { flex-basis: 100%; } } /* phones: wave on its own row so the words fit */
   @media (min-width: 640px) { .detail-strip { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; } }
   .detail-strip .detail-phone { width: 100%; border-radius: 22px; border-width: 4px; }
   .detail-phone {

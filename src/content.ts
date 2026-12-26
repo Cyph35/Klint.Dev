@@ -94,7 +94,7 @@ export const content = {
   projects: [
     {
       id: 'tossi',
-      icon: 'icons/tossi.png',
+      icon: 'icons/tossi.webp',
       name: 'Tossi',
       blurb: 'Flick photos to nearby devices. No account needed.',
       platform: 'iPhone · Mac · Android',
@@ -180,7 +180,7 @@ export const content = {
     },
     {
       id: 'focus',
-      icon: 'icons/focus.png',
+      icon: 'icons/focus.webp',
       name: 'FOCUS',
       blurb: 'A fatigue check senior high students take after exams.',
       platform: 'Built for a STEM research study · React · Express · Supabase',
@@ -223,7 +223,7 @@ export const content = {
     },
     {
       id: 'jarvis',
-      icon: 'icons/jarvis.png',
+      icon: 'icons/jarvis.webp',
       name: 'JARVIS',
       blurb: 'A voice assistant that runs fully on a Mac. No cloud.',
       platform: 'macOS · React · Tauri · Python · MLX',
@@ -264,7 +264,7 @@ export const content = {
     },
     {
       id: 'mora',
-      icon: 'icons/mora.png',
+      icon: 'icons/mora.webp',
       name: 'Mora',
       blurb: 'Track spending and savings. Works offline.',
       platform: 'iPhone · Android · Team project · React · Capacitor · SQLite',
@@ -304,7 +304,7 @@ export const content = {
     },
     {
       id: 'inkling',
-      icon: 'icons/inkling.png',
+      icon: 'icons/inkling.webp',
       name: 'Inkling',
       blurb: 'Save links from any app. It tags them for you.',
       platform: 'iPhone · React · Capacitor',
